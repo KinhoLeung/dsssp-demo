@@ -198,33 +198,34 @@ export function DspPanel({
                   ))}
                   <CompositeCurve filters={filters} />
                   {filters.map((filter, index) => (
-                    <FilterPoint
-                      key={index}
-                      index={index}
-                      filter={filter}
-                      active={activeIndex === index}
-                      dragX={!disabled}
-                      dragY={!disabled}
-                      wheelQ={!disabled && !isFixedQFilterType(filter.type)}
-                      showIcon={isFixedQFilterType(filter.type)}
-                      label={
-                        isFixedQFilterType(filter.type)
-                          ? ''
-                          : String(pointIndexByUiIndex[index] ?? index)
-                      }
-                      labelColor="inherit"
-                      zeroColor={
-                        activeIndex === index ? theme.filters?.colors?.[index]?.active : theme.filters?.colors?.[index]?.point
-                      }
-                      zeroBackground={theme.filters?.colors?.[index]?.background}
-                      onDrag={disabled ? () => {} : setDragging}
-                      onEnter={disabled ? () => {} : handleMouseEnter}
-                      onLeave={disabled ? () => {} : handleMouseLeave}
-                      onDoubleClick={disabled ? () => {} : handlePointDoubleClick}
-                      onChange={disabled ? () => {} : handleFilterChange}
-                    />
+                    <g key={index} onPointerDownCapture={() => handleMouseEnter({ index })}>
+                      <FilterPoint
+                        index={index}
+                        filter={filter}
+                        active={activeIndex === index}
+                        dragX={!disabled}
+                        dragY={!disabled}
+                        wheelQ={!disabled && !isFixedQFilterType(filter.type)}
+                        showIcon={isFixedQFilterType(filter.type)}
+                        label={
+                          isFixedQFilterType(filter.type)
+                            ? ''
+                            : String(pointIndexByUiIndex[index] ?? index)
+                        }
+                        labelColor="inherit"
+                        zeroColor={
+                          activeIndex === index ? theme.filters?.colors?.[index]?.active : theme.filters?.colors?.[index]?.point
+                        }
+                        zeroBackground={theme.filters?.colors?.[index]?.background}
+                        onDrag={disabled ? () => {} : setDragging}
+                        onEnter={disabled ? () => {} : handleMouseEnter}
+                        onLeave={disabled ? () => {} : handleMouseLeave}
+                        onDoubleClick={disabled ? () => {} : handlePointDoubleClick}
+                        onChange={disabled ? () => {} : handleFilterChange}
+                      />
+                    </g>
                   ))}
-                  {!disabled && !dragging && <PointerTracker />}
+                  {!disabled && <PointerTracker filter={activeIndex >= 0 ? filters[activeIndex] ?? null : null} />}
                 </>
               ) : (
                 <FrequencyResponseCurve dotted magnitudes={[]} color={tailwindColors.slate[500]} />

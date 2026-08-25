@@ -71,7 +71,7 @@
     "@tabler/icons-react": "^3.36.1",
     "@tailwindcss/typography": "^0.5.19",
     "class-variance-authority": "^0.7.1",
-    "dsssp": "git+https://github.com/KinhoLeung/dsssp.git#5728860d067318759a293b48ddf16a50f0d057f4",
+    "dsssp": "github:KinhoLeung/dsssp#70ed30d8836b4beba3c6c14c9777775fe1fc88c3",
     "i18next": "^25.8.0",
     "i18next-browser-languagedetector": "^8.2.0",
     "lightswind": "^3.1.20",

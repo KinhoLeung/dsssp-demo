@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 .tmp/
+.tools/
 dist-ssr
 *.local
 

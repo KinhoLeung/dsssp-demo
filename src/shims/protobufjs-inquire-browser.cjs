@@ -1,5 +1,6 @@
-"use strict";
+/* global module */
+'use strict'
 
 module.exports = function inquire() {
-  return null;
-};
+  return null
+}

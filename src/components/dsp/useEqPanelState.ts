@@ -50,8 +50,8 @@ export function useEqPanelState(options: {
     setDraggingState(dragging)
   }, [])
 
-  const [activeIndex, setActiveIndexState] = useState<number>(0)
-  const activeIndexRef = useRef(0)
+  const [activeIndex, setActiveIndexState] = useState<number>(-1)
+  const activeIndexRef = useRef(-1)
   const setActiveIndex = useCallback((index: number) => {
     if (activeIndexRef.current === index) return
     activeIndexRef.current = index
