@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package webhmi.protocol.v2;
+
+option optimize_for = LITE_RUNTIME;
+
+// Core payloads for WebHMI Device Protocol V2.
+// Application request, response, and event payloads belong in a separate proto package.
+
+enum TransportKind {
+  TRANSPORT_KIND_UNSPECIFIED = 0;
+  TRANSPORT_KIND_USB_HID = 1;
+  TRANSPORT_KIND_BLE_GATT = 2;
+  TRANSPORT_KIND_WEBSOCKET = 3;
+}
+
+message CapabilitiesRequest {}
+
+message CapabilitiesResponse {
+  uint32 protocol_major = 1;
+  uint32 protocol_minor = 2;
+  uint32 protocol_patch = 3;
+
+  string implementation_name = 4;
+  string implementation_version = 5;
+  string device_id = 6;
+
+  uint32 max_payload_bytes = 7;
+  uint32 max_in_flight_requests = 8;
+  uint32 recommended_request_timeout_ms = 9;
+  uint32 heartbeat_interval_ms = 10;
+
+  repeated TransportKind available_transports = 11;
+  repeated uint32 supported_request_ids = 12;
+  repeated uint32 emitted_event_ids = 13;
+}
+
+message PingRequest {
+  fixed64 nonce = 1;
+}
+
+message PingResponse {
+  fixed64 nonce = 1;
+}
+
+// Optional payload of a RESPONSE whose status is not OK. This payload is for
+// diagnostics and must not be treated as a stable, localized user message.
+message ErrorDetail {
+  string message = 1;
+  repeated FieldViolation field_violations = 2;
+  uint32 retry_after_ms = 3;
+}
+
+message FieldViolation {
+  string field = 1;
+  string description = 2;
+}
