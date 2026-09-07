@@ -1,0 +1,503 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dcp:ui:eq-component:1",
+  "title": "DCP EQ component",
+  "description": "Version 1 configuration for the dsssp_flutter frequency-response EQ component.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "componentVersion",
+    "stylePreset",
+    "stateResourceId",
+    "scale"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/stableId"
+    },
+    "type": {
+      "const": "eq"
+    },
+    "componentVersion": {
+      "const": 1
+    },
+    "stylePreset": {
+      "const": "dcp.eq.dark.v1"
+    },
+    "displayName": {
+      "$ref": "#/$defs/localizedText"
+    },
+    "stateResourceId": {
+      "$ref": "#/$defs/uint32Id"
+    },
+    "scale": {
+      "$ref": "#/$defs/scale"
+    },
+    "theme": {
+      "$ref": "#/$defs/theme"
+    }
+  },
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9_.-]*$"
+    },
+    "uint32Id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "zh-CN": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minFreq",
+        "maxFreq",
+        "sampleRate",
+        "minGain",
+        "maxGain",
+        "minQ",
+        "maxQ"
+      ],
+      "properties": {
+        "minFreq": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxFreq": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "displayMinFreq": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "displayMaxFreq": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sampleRate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minGain": {
+          "type": "number"
+        },
+        "maxGain": {
+          "type": "number"
+        },
+        "displayMinGain": {
+          "type": "number"
+        },
+        "displayMaxGain": {
+          "type": "number"
+        },
+        "minQ": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxQ": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "gainPrecision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "qPrecision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "dbSteps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "dbLabels": {
+          "type": "boolean"
+        },
+        "dbLabelSteps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "showDbUnitLabel": {
+          "type": "boolean"
+        },
+        "octaveTicks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "frequencyTicks": {
+          "$ref": "#/$defs/frequencyList"
+        },
+        "majorTicks": {
+          "$ref": "#/$defs/frequencyList"
+        },
+        "octaveLabels": {
+          "$ref": "#/$defs/frequencyList"
+        }
+      }
+    },
+    "frequencyList": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "color": {
+      "type": "string",
+      "description": "CSS-style #RRGGBB or #RRGGBBAA; the optional alpha byte is last.",
+      "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+    },
+    "opacity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "lineWidth": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 32
+    },
+    "padding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["left", "top", "right", "bottom"],
+      "properties": {
+        "left": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "top": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "right": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "bottom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 256
+        }
+      }
+    },
+    "textStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fontFamily": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "fontSize": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 128
+        },
+        "fontWeight": {
+          "enum": [100, 200, 300, 400, 500, 600, 700, 800, 900]
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "pointState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "strokeColor": {
+          "$ref": "#/$defs/color"
+        },
+        "fillColor": {
+          "$ref": "#/$defs/color"
+        },
+        "fillOpacity": {
+          "$ref": "#/$defs/opacity"
+        }
+      }
+    },
+    "pointPalette": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "curveColor": {
+          "$ref": "#/$defs/color"
+        },
+        "curveFillColor": {
+          "$ref": "#/$defs/color"
+        },
+        "normal": {
+          "$ref": "#/$defs/pointState"
+        },
+        "active": {
+          "$ref": "#/$defs/pointState"
+        },
+        "dragging": {
+          "$ref": "#/$defs/pointState"
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "$ref": "#/$defs/backgroundTheme"
+        },
+        "responseCurve": {
+          "$ref": "#/$defs/responseCurveTheme"
+        },
+        "spectrum": {
+          "$ref": "#/$defs/spectrumTheme"
+        },
+        "filters": {
+          "$ref": "#/$defs/filtersTheme"
+        }
+      }
+    },
+    "backgroundTheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gradient": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["colors", "direction"],
+          "properties": {
+            "colors": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/color"
+              }
+            },
+            "direction": {
+              "enum": [
+                "vertical",
+                "horizontal",
+                "diagonalTopLeftBottomRight",
+                "diagonalBottomLeftTopRight"
+              ]
+            }
+          }
+        },
+        "padding": {
+          "$ref": "#/$defs/padding"
+        },
+        "grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "dashed": {
+              "type": "boolean"
+            },
+            "lineWidths": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "minor": {
+                  "$ref": "#/$defs/lineWidth"
+                },
+                "major": {
+                  "$ref": "#/$defs/lineWidth"
+                },
+                "center": {
+                  "$ref": "#/$defs/lineWidth"
+                },
+                "border": {
+                  "$ref": "#/$defs/lineWidth"
+                }
+              }
+            }
+          }
+        },
+        "axisLabel": {
+          "$ref": "#/$defs/textStyle"
+        },
+        "tracker": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lineColor": {
+              "$ref": "#/$defs/color"
+            },
+            "lineWidth": {
+              "$ref": "#/$defs/lineWidth"
+            },
+            "labelColor": {
+              "$ref": "#/$defs/color"
+            },
+            "backgroundColor": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        }
+      }
+    },
+    "responseCurveTheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "opacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "lineWidth": {
+          "$ref": "#/$defs/lineWidth"
+        }
+      }
+    },
+    "spectrumTheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "lineWidth": {
+          "$ref": "#/$defs/lineWidth"
+        },
+        "lineOpacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "fill": {
+          "type": "boolean"
+        },
+        "fillOpacity": {
+          "$ref": "#/$defs/opacity"
+        },
+        "minDb": {
+          "type": "number"
+        },
+        "maxDb": {
+          "type": "number"
+        }
+      }
+    },
+    "filtersTheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "curve": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "normal": {
+              "$ref": "#/$defs/filterCurveState"
+            },
+            "active": {
+              "$ref": "#/$defs/filterCurveState"
+            }
+          }
+        },
+        "point": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 128
+            },
+            "borderWidth": {
+              "$ref": "#/$defs/lineWidth"
+            },
+            "labelStyle": {
+              "$ref": "#/$defs/textStyle"
+            },
+            "inheritLabelColor": {
+              "type": "boolean"
+            },
+            "normal": {
+              "$ref": "#/$defs/pointState"
+            },
+            "active": {
+              "$ref": "#/$defs/pointState"
+            },
+            "dragging": {
+              "$ref": "#/$defs/pointState"
+            }
+          }
+        },
+        "zeroGainPoint": {
+          "$ref": "#/$defs/pointState"
+        },
+        "pointStyles": {
+          "type": "object",
+          "propertyNames": {
+            "description": "Decimal representation of a State Service EQ point_id.",
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/pointPalette"
+          },
+          "maxProperties": 64
+        },
+        "curveFill": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "opacity": {
+              "$ref": "#/$defs/opacity"
+            }
+          }
+        }
+      }
+    },
+    "filterCurveState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lineWidth": {
+          "$ref": "#/$defs/lineWidth"
+        },
+        "opacity": {
+          "$ref": "#/$defs/opacity"
+        }
+      }
+    }
+  }
+}

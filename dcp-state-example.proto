@@ -1,0 +1,157 @@
+syntax = "proto3";
+
+package dcp.v2.example;
+
+option optimize_for = LITE_RUNTIME;
+
+// State Service 示例
+//
+// operation_id:
+//   0x0001 GetSchema     获取界面描述 JSON
+//   0x0002 GetSnapshot   获取一个资源的当前参数
+//   0x0003 ApplyPatch    修改一个资源中的参数
+//   0x0004 Subscribe     订阅参数变化
+//   0x0005 Unsubscribe   取消订阅
+//   0x8001 StateChanged  设备主动发送参数变化通知
+
+// parameter_id 是 JSON 中定义的业务 ID。
+// 例如 JSON 中 music.input_1 的 volume 是 (resource_id=211, parameter_id=2)。
+// 下方字段声明中的“= 1”“= 2”只是 Protobuf 字段号，两者不是一回事。
+
+message GetSchemaRequest {
+  // 首次读取时填 0；有本地缓存时填缓存对应的 schema_id。
+  fixed64 known_schema_id = 1;
+}
+
+message GetSchemaResponse {
+  // 描述内容发生任何变化时，固件必须生成新的 schema_id。
+  fixed64 schema_id = 1;
+
+  // 为 true 时，json_utf8 为空，上位机可继续使用本地缓存。
+  bool unchanged = 2;
+
+  // UTF-8 编码的 device-ui-schema.example.json。
+  // nanopb 项目应在 .options 文件中为该字段设置最大长度。
+  bytes json_utf8 = 3;
+}
+
+message ParameterValue {
+  uint32 parameter_id = 1;
+
+  oneof value {
+    bool bool_value = 2;
+    sint64 int_value = 3;
+    double float_value = 4;
+    string string_value = 5;
+    sint64 enum_value = 6;
+    bytes bytes_value = 7;
+  }
+}
+
+message ResourceSnapshot {
+  // 指明这些值是按哪一份界面描述解释的。
+  fixed64 schema_id = 1;
+  uint32 resource_id = 2;
+
+  // 资源每次成功修改后递增，用于检测并发修改和漏掉的通知。
+  fixed64 revision = 3;
+  repeated ParameterValue values = 4;
+}
+
+message GetSnapshotRequest {
+  uint32 resource_id = 1;
+}
+
+message GetSnapshotResponse {
+  ResourceSnapshot snapshot = 1;
+}
+
+message ApplyPatchRequest {
+  fixed64 schema_id = 1;
+  uint32 resource_id = 2;
+
+  // 为 0 表示不做版本前置检查；非 0 时必须与设备当前 revision 相同。
+  fixed64 expected_revision = 3;
+
+  // 上位机为每次修改生成一个 ID，重试时保持不变，设备据此避免重复执行。
+  fixed64 mutation_id = 4;
+  repeated ParameterValue changes = 5;
+}
+
+message ApplyPatchResponse {
+  fixed64 new_revision = 1;
+
+  // 返回设备最终采用的值，例如步进取整或限幅后的结果。
+  repeated ParameterValue applied_values = 2;
+}
+
+message SubscribeRequest {
+  // 设备可用它识别“同一个客户端恢复订阅”的请求。
+  fixed64 client_subscription_key = 1;
+  repeated uint32 resource_ids = 2;
+
+  // 为 true 时，订阅应答同时带回初始快照，可少一次 GetSnapshot。
+  bool include_initial_snapshots = 3;
+}
+
+message SubscribeResponse {
+  uint32 subscription_id = 1;
+  fixed64 event_sequence = 2;
+  repeated ResourceSnapshot initial_snapshots = 3;
+}
+
+message UnsubscribeRequest {
+  uint32 subscription_id = 1;
+}
+
+message UnsubscribeResponse {}
+
+message StateChangedNotification {
+  uint32 subscription_id = 1;
+
+  // 在一次连接内单调递增；发现跳号时，上位机重新读取相应资源快照。
+  fixed64 event_sequence = 2;
+  uint32 resource_id = 3;
+  fixed64 revision = 4;
+
+  // 如果变化由某个请求引起，可填写该请求的 exchange_id；设备本地操作填 0。
+  uint32 origin_exchange_id = 5;
+  repeated ParameterValue changes = 6;
+}
+
+// -------------------- 使用示例（非消息定义） --------------------
+//
+// 1. 上位机读取 JSON 后知道：
+//      resource_id=211, parameter_id=2 表示“音乐输入音量”；
+//      int_value=-125 配合 JSON 中 scale=0.1，显示为 -12.5 dB。
+//
+// 2. 读取当前值：
+//      GetSnapshotRequest { resource_id: 211 }
+//    设备可能返回：
+//      ResourceSnapshot {
+//        schema_id: 0x0123456789ABCDEF
+//        resource_id: 211
+//        revision: 36
+//        values { parameter_id: 1 bool_value: false }
+//        values { parameter_id: 2 int_value: -125 }
+//        values { parameter_id: 3 enum_value: 1 }
+//      }
+//
+// 3. 把音乐音量改为 -10.0 dB：
+//      ApplyPatchRequest {
+//        schema_id: 0x0123456789ABCDEF
+//        resource_id: 211
+//        expected_revision: 36
+//        mutation_id: 10001
+//        changes { parameter_id: 2 int_value: -100 }
+//      }
+//
+// 4. 用户直接在设备上把音量改为 -9.5 dB，设备主动通知：
+//      StateChangedNotification {
+//        subscription_id: 7
+//        event_sequence: 82
+//        resource_id: 211
+//        revision: 38
+//        origin_exchange_id: 0
+//        changes { parameter_id: 2 int_value: -95 }
+//      }

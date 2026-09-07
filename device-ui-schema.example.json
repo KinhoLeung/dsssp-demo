@@ -1,0 +1,217 @@
+{
+  "format": "dcp-ui-schema",
+  "formatVersion": 1,
+  "languages": ["zh-CN", "en"],
+  "categories": [
+    {
+      "id": 2,
+      "key": "music",
+      "displayName": {
+        "zh-CN": "音乐",
+        "en": "Music"
+      }
+    },
+    {
+      "id": 3,
+      "key": "mic",
+      "displayName": {
+        "zh-CN": "麦克风",
+        "en": "Microphone"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": 211,
+      "key": "music.input_1",
+      "categoryId": 2,
+      "displayName": {
+        "zh-CN": "音乐输入",
+        "en": "Music Input"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "mute",
+          "displayName": {
+            "zh-CN": "静音",
+            "en": "Mute"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 2,
+          "key": "volume",
+          "displayName": {
+            "zh-CN": "音量",
+            "en": "Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": -125,
+          "minimum": -800,
+          "maximum": 100,
+          "step": 5,
+          "scale": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "fractionDigits": 1
+          }
+        },
+        {
+          "id": 3,
+          "key": "input_mode",
+          "displayName": {
+            "zh-CN": "输入模式",
+            "en": "Input Mode"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 1,
+          "presettable": true,
+          "options": [
+            {
+              "value": 0,
+              "displayName": {
+                "zh-CN": "模拟输入",
+                "en": "Analog"
+              }
+            },
+            {
+              "value": 1,
+              "displayName": {
+                "zh-CN": "蓝牙",
+                "en": "Bluetooth"
+              }
+            },
+            {
+              "value": 2,
+              "displayName": {
+                "zh-CN": "USB",
+                "en": "USB"
+              }
+            }
+          ],
+          "ui": {
+            "control": "select"
+          }
+        }
+      ]
+    },
+    {
+      "id": 301,
+      "key": "mic.channel_1",
+      "categoryId": 3,
+      "displayName": {
+        "zh-CN": "麦克风 1",
+        "en": "Microphone 1"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "mute",
+          "displayName": {
+            "zh-CN": "静音",
+            "en": "Mute"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 2,
+          "key": "volume",
+          "displayName": {
+            "zh-CN": "音量",
+            "en": "Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": -60,
+          "minimum": -600,
+          "maximum": 120,
+          "step": 5,
+          "scale": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "fractionDigits": 1
+          }
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "music",
+      "categoryId": 2,
+      "displayName": {
+        "zh-CN": "音乐",
+        "en": "Music"
+      },
+      "sections": [
+        {
+          "id": "music_basic",
+          "displayName": {
+            "zh-CN": "基本设置",
+            "en": "Basic Settings"
+          },
+          "items": [
+            {
+              "resourceId": 211,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 211,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 211,
+              "parameterId": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mic",
+      "categoryId": 3,
+      "displayName": {
+        "zh-CN": "麦克风",
+        "en": "Microphone"
+      },
+      "sections": [
+        {
+          "id": "mic_1_basic",
+          "displayName": {
+            "zh-CN": "麦克风 1",
+            "en": "Microphone 1"
+          },
+          "items": [
+            {
+              "resourceId": 301,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 301,
+              "parameterId": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

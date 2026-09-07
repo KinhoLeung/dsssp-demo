@@ -1,0 +1,258 @@
+{
+  // 页面内稳定的组件 ID，只用于界面描述，不是 State Resource ID。
+  "id": "music_equalizer",
+
+  // 组件类型和组件格式版本。Flutter 根据二者选择 EQ 解析器。
+  "type": "eq",
+  "componentVersion": 1,
+
+  // 版本化的基础样式。theme 中未填写的字段从这个预设继承。
+  "stylePreset": "dcp.eq.dark.v1",
+
+  // 界面标题，不参与业务寻址。
+  "displayName": {
+    "zh-CN": "音乐均衡器",
+    "en": "Music Equalizer"
+  },
+
+  // 指向 State Service 中的 EQ Resource。
+  // JSON 不保存滤波点数量、类型、频率、增益、Q、旁路或当前值。
+  "stateResourceId": 210,
+
+  // 坐标、刻度和交互范围，对应 dsssp_flutter 的 GraphScale。
+  "scale": {
+    // 控制点允许编辑的频率范围，单位 Hz。
+    "minFreq": 20,
+    "maxFreq": 20000,
+
+    // 图表实际绘制范围。它可以比可编辑范围更宽，以保留视觉边距。
+    "displayMinFreq": 16,
+    "displayMaxFreq": 25000,
+
+    // 用于计算滤波器频响的采样率，单位 Hz。
+    "sampleRate": 96000,
+
+    // 控制点允许编辑的增益范围，单位 dB。
+    "minGain": -18,
+    "maxGain": 12,
+
+    // 图表纵轴实际绘制范围，单位 dB。
+    "displayMinGain": -20,
+    "displayMaxGain": 14,
+
+    // Q 值允许编辑的范围。
+    "minQ": 0.1,
+    "maxQ": 25,
+
+    // 拖动或调整后保留的小数位数。
+    "gainPrecision": 1,
+    "qPrecision": 1,
+
+    // dB 网格每 3 dB 一条；设置为 0 可以关闭 dB 网格。
+    "dbSteps": 3,
+
+    // 是否绘制 dB 数值标签。
+    "dbLabels": true,
+
+    // 每 6 dB 绘制一个标签，独立于网格间隔。
+    "dbLabelSteps": 6,
+
+    // 是否在纵轴顶部显示“dB”单位文字。
+    "showDbUnitLabel": false,
+
+    // frequencyTicks 缺省时，自动生成的频率网格数量。
+    "octaveTicks": 10,
+
+    // 自定义频率网格。只要此数组非空，就会替代 octaveTicks 自动网格。
+    "frequencyTicks": [
+      20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400, 500, 600, 700, 800,
+      900, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 20000
+    ],
+
+    // 这些频率网格使用 major 线宽。
+    "majorTicks": [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000],
+
+    // 这些频率位置显示 Hz/kHz 文本标签。
+    "octaveLabels": [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]
+  },
+
+  // 以下全部是可选的样式覆盖。缺省字段从 stylePreset 继承。
+  // 颜色使用 #RRGGBB 或 #RRGGBBAA，八位格式的最后两位是 Alpha。
+  "theme": {
+    "background": {
+      // 当前 Flutter 组件支持两个渐变端点。
+      "gradient": {
+        "colors": ["#18181B", "#09090B"],
+        // vertical、horizontal、diagonalTopLeftBottomRight
+        // 或 diagonalBottomLeftTopRight。
+        "direction": "vertical"
+      },
+
+      // 图表内部绘图区周围的逻辑像素留白。
+      "padding": {
+        "left": 36,
+        "top": 12,
+        "right": 12,
+        "bottom": 20
+      },
+
+      // 横向 dB 网格和纵向频率网格共用的样式。
+      "grid": {
+        "color": "#3F3F46",
+        "dashed": false,
+        "lineWidths": {
+          "minor": 0.5,
+          "major": 1,
+          "center": 1.5,
+          "border": 1.5
+        }
+      },
+
+      // 频率标签和 dB 标签的文字样式。
+      "axisLabel": {
+        "fontSize": 14,
+        "fontWeight": 400,
+        "color": "#71717A"
+      },
+
+      // 鼠标悬停、激活或拖动控制点时显示的跟踪线和标签。
+      "tracker": {
+        "lineColor": "#A1A1AA",
+        "lineWidth": 0.5,
+        "labelColor": "#FFFFFF",
+        "backgroundColor": "#070C18"
+      }
+    },
+
+    // 所有滤波器叠加后的默认总响应曲线样式。
+    "responseCurve": {
+      "color": "#FFFFFF",
+      "opacity": 1,
+      "lineWidth": 1.5
+    },
+
+    // 这里只定义频谱的绘制样式。
+    // 频谱点数据仍由 Spectrum Service 提供，不写入界面 JSON。
+    "spectrum": {
+      "color": "#A1A1AA",
+      "lineWidth": 1,
+      "lineOpacity": 0.55,
+      "fill": true,
+      "fillOpacity": 0.13,
+      "minDb": -72,
+      "maxDb": 0
+    },
+
+    "filters": {
+      // 单个 EQ 滤波器曲线的普通和激活状态。
+      "curve": {
+        "normal": {
+          "lineWidth": 1,
+          "opacity": 0.5
+        },
+        "active": {
+          "lineWidth": 1,
+          "opacity": 1
+        }
+      },
+
+      // 所有控制点共用的默认样式。
+      "point": {
+        "radius": 16,
+        "borderWidth": 2,
+        "labelStyle": {
+          "fontSize": 24,
+          "fontWeight": 400,
+          "color": "#FFFFFF"
+        },
+
+        // true 表示标签颜色跟随控制点描边色。
+        "inheritLabelColor": false,
+
+        // strokeColor 是描边色，fillColor 是内部填充色。
+        "normal": {
+          "strokeColor": "#66FF66",
+          "fillColor": "#66FF66",
+          "fillOpacity": 0.2
+        },
+        "active": {
+          "strokeColor": "#8AFF8A",
+          "fillColor": "#66FF66",
+          "fillOpacity": 0.6
+        },
+        "dragging": {
+          "strokeColor": "#B3FFB3",
+          "fillColor": "#66FF66",
+          "fillOpacity": 0.8
+        }
+      },
+
+      // 增益为 0 dB 时的控制点样式。
+      "zeroGainPoint": {
+        "strokeColor": "#94A3B8",
+        "fillColor": "#64748B",
+        "fillOpacity": 0.6
+      },
+
+      // 可选的逐点样式覆盖。键是 State Service 返回的稳定 point_id。
+      // 这里出现“1、2、3”不代表 JSON 定义了三个点；实际点集合以 State 为准。
+      // State 返回的点没有专用样式时，自动继承上面的 point 默认样式。
+      "pointStyles": {
+        "1": {
+          "curveColor": "#CC4619",
+          "curveFillColor": "#8D3011",
+          "normal": {
+            "strokeColor": "#DE6B45",
+            "fillColor": "#8D3011"
+          },
+          "active": {
+            "strokeColor": "#E18160",
+            "fillColor": "#8D3011"
+          },
+          "dragging": {
+            "strokeColor": "#FF9A78",
+            "fillColor": "#8D3011"
+          }
+        },
+        "2": {
+          "curveColor": "#19CC7A",
+          "curveFillColor": "#118D54",
+          "normal": {
+            "strokeColor": "#45DE98",
+            "fillColor": "#118D54"
+          },
+          "active": {
+            "strokeColor": "#60E1A6",
+            "fillColor": "#118D54"
+          },
+          "dragging": {
+            "strokeColor": "#8AF0C0",
+            "fillColor": "#118D54"
+          }
+        },
+        "3": {
+          "curveColor": "#AE19CC",
+          "curveFillColor": "#78118D",
+          "normal": {
+            "strokeColor": "#C545DE",
+            "fillColor": "#78118D"
+          },
+          "active": {
+            "strokeColor": "#CB60E1",
+            "fillColor": "#78118D"
+          },
+          "dragging": {
+            "strokeColor": "#E18AF0",
+            "fillColor": "#78118D"
+          }
+        }
+      },
+
+      // 单个滤波器曲线下方的渐变填充。
+      "curveFill": {
+        "enabled": true,
+        "opacity": 0.75
+      }
+    }
+  }
+}

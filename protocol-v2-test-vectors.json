@@ -1,0 +1,37 @@
+{
+  "specVersion": "2.0.0-draft",
+  "byteOrder": "little-endian",
+  "crc": {
+    "name": "CRC-32C (Castagnoli)",
+    "reflectedPolynomial": "0x82F63B78",
+    "init": "0xFFFFFFFF",
+    "xorOut": "0xFFFFFFFF",
+    "check123456789": "0xE3069283"
+  },
+  "vectors": [
+    {
+      "name": "capabilities-request-empty",
+      "description": "Capabilities REQUEST, request_id=0x11223344, empty payload",
+      "kind": "REQUEST",
+      "status": "OK",
+      "messageId": "0x0001",
+      "requestId": "0x11223344",
+      "payloadHex": "",
+      "crcInputHex": "0200000001004433221100000000",
+      "crc32c": "0xDE601BF5",
+      "frameHex": "d65e0200000001004433221100000000f51b60de"
+    },
+    {
+      "name": "ping-request",
+      "description": "Ping REQUEST, request_id=0x01020304, nonce=0x1122334455667788",
+      "kind": "REQUEST",
+      "status": "OK",
+      "messageId": "0x0002",
+      "requestId": "0x01020304",
+      "payloadHex": "098877665544332211",
+      "crcInputHex": "0200000002000403020109000000098877665544332211",
+      "crc32c": "0xF530346F",
+      "frameHex": "d65e02000000020004030201090000000988776655443322116f3430f5"
+    }
+  ]
+}

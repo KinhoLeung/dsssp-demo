@@ -1,0 +1,7502 @@
+{
+  "format": "dcp-ui-schema",
+  "formatVersion": 1,
+  "profile": {
+    "key": "device-demo",
+    "sourceFirmwareVersion": "1.0.0"
+  },
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "key": "system",
+      "displayName": {
+        "zh-CN": "系统",
+        "en": "System"
+      }
+    },
+    {
+      "id": 2,
+      "key": "music",
+      "displayName": {
+        "zh-CN": "音乐",
+        "en": "Music"
+      }
+    },
+    {
+      "id": 3,
+      "key": "mic",
+      "displayName": {
+        "zh-CN": "麦克风",
+        "en": "Microphone"
+      }
+    },
+    {
+      "id": 4,
+      "key": "reverb",
+      "displayName": {
+        "zh-CN": "混响",
+        "en": "Reverb"
+      }
+    },
+    {
+      "id": 5,
+      "key": "echo",
+      "displayName": {
+        "zh-CN": "回声",
+        "en": "Echo"
+      }
+    },
+    {
+      "id": 6,
+      "key": "main_output",
+      "displayName": {
+        "zh-CN": "主输出",
+        "en": "Main Output"
+      }
+    },
+    {
+      "id": 7,
+      "key": "sub_output",
+      "displayName": {
+        "zh-CN": "超低音输出",
+        "en": "Sub Output"
+      }
+    },
+    {
+      "id": 8,
+      "key": "center",
+      "displayName": {
+        "zh-CN": "中置输出",
+        "en": "Center"
+      }
+    },
+    {
+      "id": 9,
+      "key": "surround",
+      "displayName": {
+        "zh-CN": "环绕输出",
+        "en": "Surround"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": 100,
+      "key": "system.general",
+      "categoryId": 1,
+      "displayName": {
+        "zh-CN": "系统设置",
+        "en": "System Settings"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "bleName",
+          "displayName": {
+            "zh-CN": "蓝牙名称",
+            "en": "Bluetooth Name"
+          },
+          "type": "string",
+          "access": "readWrite",
+          "default": "WebHMI",
+          "presettable": false,
+          "ui": {
+            "control": "textField"
+          }
+        },
+        {
+          "id": 2,
+          "key": "panelLock",
+          "displayName": {
+            "zh-CN": "面板锁定",
+            "en": "Panel Lock"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": false,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 3,
+          "key": "mute",
+          "displayName": {
+            "zh-CN": "静音",
+            "en": "Mute"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": false,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 4,
+          "key": "musicMaxVolume",
+          "displayName": {
+            "zh-CN": "音乐最大音量",
+            "en": "Music Maximum Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 80,
+          "presettable": false,
+          "minimum": 0,
+          "maximum": 80,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "micMaxVolume",
+          "displayName": {
+            "zh-CN": "麦克风最大音量",
+            "en": "Microphone Maximum Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 80,
+          "presettable": false,
+          "minimum": 0,
+          "maximum": 80,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 6,
+          "key": "effectMaxVolume",
+          "displayName": {
+            "zh-CN": "效果最大音量",
+            "en": "Effect Maximum Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 80,
+          "presettable": false,
+          "minimum": 0,
+          "maximum": 80,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 7,
+          "key": "musicDefaultVolume",
+          "displayName": {
+            "zh-CN": "音乐默认音量",
+            "en": "Music Default Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 60,
+          "presettable": false,
+          "minimum": 0,
+          "maximum": 80,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 8,
+          "key": "micDefaultVolume",
+          "displayName": {
+            "zh-CN": "麦克风默认音量",
+            "en": "Microphone Default Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 60,
+          "presettable": false,
+          "minimum": 0,
+          "maximum": 80,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 9,
+          "key": "effectDefaultVolume",
+          "displayName": {
+            "zh-CN": "效果默认音量",
+            "en": "Effect Default Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 60,
+          "presettable": false,
+          "minimum": 0,
+          "maximum": 80,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 10,
+          "key": "useDefaultVolume",
+          "displayName": {
+            "zh-CN": "使用默认音量",
+            "en": "Use Default Volume"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": false,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 11,
+          "key": "currentModeIndex",
+          "displayName": {
+            "zh-CN": "当前模式",
+            "en": "Current Mode"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": false,
+          "options": [
+            {
+              "value": 0,
+              "key": "mode1",
+              "displayName": {
+                "zh-CN": "模式 1",
+                "en": "Mode 1"
+              }
+            },
+            {
+              "value": 1,
+              "key": "mode2",
+              "displayName": {
+                "zh-CN": "模式 2",
+                "en": "Mode 2"
+              }
+            },
+            {
+              "value": 2,
+              "key": "mode3",
+              "displayName": {
+                "zh-CN": "模式 3",
+                "en": "Mode 3"
+              }
+            }
+          ],
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 12,
+          "key": "musicVolume",
+          "displayName": {
+            "zh-CN": "音乐音量",
+            "en": "Music Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 60,
+          "presettable": false,
+          "minimum": 0,
+          "maximum": 80,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 13,
+          "key": "micVolume",
+          "displayName": {
+            "zh-CN": "麦克风音量",
+            "en": "Microphone Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 60,
+          "presettable": false,
+          "minimum": 0,
+          "maximum": 80,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 14,
+          "key": "effectVolume",
+          "displayName": {
+            "zh-CN": "效果音量",
+            "en": "Effect Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 60,
+          "presettable": false,
+          "minimum": 0,
+          "maximum": 80,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 15,
+          "key": "controlMode",
+          "displayName": {
+            "zh-CN": "输出控制模式",
+            "en": "Output Control Mode"
+          },
+          "type": "string",
+          "access": "readWrite",
+          "default": "OUTPUT_CONTROL_MANUAL",
+          "presettable": false,
+          "ui": {
+            "control": "textField"
+          }
+        },
+        {
+          "id": 16,
+          "key": "sceneMode",
+          "displayName": {
+            "zh-CN": "输出场景",
+            "en": "Output Scene"
+          },
+          "type": "string",
+          "access": "readWrite",
+          "default": "OUTPUT_SCENE_SING",
+          "presettable": false,
+          "ui": {
+            "control": "textField"
+          }
+        },
+        {
+          "id": 17,
+          "key": "micDetectionThreshold",
+          "displayName": {
+            "zh-CN": "麦克风检测阈值",
+            "en": "Microphone Detection Threshold"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": -60,
+          "presettable": false,
+          "minimum": -60,
+          "maximum": 0,
+          "step": 1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 18,
+          "key": "micDetectionTime",
+          "displayName": {
+            "zh-CN": "麦克风检测时间",
+            "en": "Microphone Detection Time"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 5,
+          "presettable": false,
+          "minimum": 1,
+          "maximum": 30,
+          "step": 1,
+          "unit": "s",
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "key": "music.general",
+      "categoryId": 2,
+      "displayName": {
+        "zh-CN": "音乐设置",
+        "en": "Music Settings"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "inputGain",
+          "displayName": {
+            "zh-CN": "输入增益",
+            "en": "Input Gain"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -10,
+          "maximum": 0,
+          "step": 1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "btGain",
+          "displayName": {
+            "zh-CN": "蓝牙增益",
+            "en": "Bluetooth Gain"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -10,
+          "maximum": 0,
+          "step": 1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "udiskGain",
+          "displayName": {
+            "zh-CN": "U盘增益",
+            "en": "USB Disk Gain"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -10,
+          "maximum": 0,
+          "step": 1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "musicPitch",
+          "displayName": {
+            "zh-CN": "音乐变调",
+            "en": "Music Pitch"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -12.5,
+          "maximum": 12.5,
+          "step": 0.1,
+          "unit": "semitone",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "inputSelect",
+          "displayName": {
+            "zh-CN": "输入源",
+            "en": "Input Source"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "options": [
+            {
+              "value": 0,
+              "key": "BT",
+              "displayName": {
+                "zh-CN": "蓝牙",
+                "en": "Bluetooth"
+              }
+            },
+            {
+              "value": 1,
+              "key": "UDISK",
+              "displayName": {
+                "zh-CN": "U盘",
+                "en": "USB Disk"
+              }
+            },
+            {
+              "value": 2,
+              "key": "SPDIF",
+              "displayName": {
+                "zh-CN": "SPDIF",
+                "en": "SPDIF"
+              }
+            },
+            {
+              "value": 3,
+              "key": "USB",
+              "displayName": {
+                "zh-CN": "USB",
+                "en": "USB"
+              }
+            },
+            {
+              "value": 4,
+              "key": "AUX1",
+              "displayName": {
+                "zh-CN": "辅助输入 1",
+                "en": "AUX 1"
+              }
+            },
+            {
+              "value": 5,
+              "key": "AUX2",
+              "displayName": {
+                "zh-CN": "辅助输入 2",
+                "en": "AUX 2"
+              }
+            }
+          ],
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 6,
+          "key": "bass",
+          "displayName": {
+            "zh-CN": "低音",
+            "en": "Bass"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -12,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 7,
+          "key": "mid",
+          "displayName": {
+            "zh-CN": "中音",
+            "en": "Mid"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -12,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 8,
+          "key": "midFreq",
+          "displayName": {
+            "zh-CN": "中音频率",
+            "en": "Mid Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 1000,
+          "presettable": true,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 9,
+          "key": "treble",
+          "displayName": {
+            "zh-CN": "高音",
+            "en": "Treble"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -12,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 210,
+      "key": "music.equalizer",
+      "categoryId": 2,
+      "displayName": {
+        "zh-CN": "音乐均衡器",
+        "en": "Music Equalizer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 100,
+          "key": "band_1_type",
+          "displayName": {
+            "zh-CN": "频段 1 类型",
+            "en": "Band 1 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "HighPass",
+              "displayName": {
+                "zh-CN": "高通",
+                "en": "High Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 101,
+          "key": "band_1_frequency",
+          "displayName": {
+            "zh-CN": "频段 1 频率",
+            "en": "Band 1 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 102,
+          "key": "band_1_gain",
+          "displayName": {
+            "zh-CN": "频段 1 增益",
+            "en": "Band 1 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 103,
+          "key": "band_1_q",
+          "displayName": {
+            "zh-CN": "频段 1 Q 值",
+            "en": "Band 1 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 104,
+          "key": "band_1_peak_q",
+          "displayName": {
+            "zh-CN": "频段 1 峰值 Q",
+            "en": "Band 1 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 110,
+          "key": "band_2_type",
+          "displayName": {
+            "zh-CN": "频段 2 类型",
+            "en": "Band 2 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "Peak",
+              "displayName": {
+                "zh-CN": "峰值",
+                "en": "Peak"
+              }
+            },
+            {
+              "value": 1,
+              "key": "LowShelf",
+              "displayName": {
+                "zh-CN": "低架",
+                "en": "Low Shelf"
+              }
+            },
+            {
+              "value": 2,
+              "key": "HighShelf",
+              "displayName": {
+                "zh-CN": "高架",
+                "en": "High Shelf"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 111,
+          "key": "band_2_frequency",
+          "displayName": {
+            "zh-CN": "频段 2 频率",
+            "en": "Band 2 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 666,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 112,
+          "key": "band_2_gain",
+          "displayName": {
+            "zh-CN": "频段 2 增益",
+            "en": "Band 2 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 6,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 113,
+          "key": "band_2_q",
+          "displayName": {
+            "zh-CN": "频段 2 Q 值",
+            "en": "Band 2 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 114,
+          "key": "band_2_peak_q",
+          "displayName": {
+            "zh-CN": "频段 2 峰值 Q",
+            "en": "Band 2 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 120,
+          "key": "band_3_type",
+          "displayName": {
+            "zh-CN": "频段 3 类型",
+            "en": "Band 3 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "LowPass",
+              "displayName": {
+                "zh-CN": "低通",
+                "en": "Low Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 121,
+          "key": "band_3_frequency",
+          "displayName": {
+            "zh-CN": "频段 3 频率",
+            "en": "Band 3 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20000,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 122,
+          "key": "band_3_gain",
+          "displayName": {
+            "zh-CN": "频段 3 增益",
+            "en": "Band 3 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 123,
+          "key": "band_3_q",
+          "displayName": {
+            "zh-CN": "频段 3 Q 值",
+            "en": "Band 3 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 124,
+          "key": "band_3_peak_q",
+          "displayName": {
+            "zh-CN": "频段 3 峰值 Q",
+            "en": "Band 3 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 220,
+      "key": "music.noise_gate",
+      "categoryId": 2,
+      "displayName": {
+        "zh-CN": "音乐噪声门",
+        "en": "Music Noise Gate"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "gate",
+          "displayName": {
+            "zh-CN": "噪声门阈值",
+            "en": "Gate Threshold"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": -50,
+          "presettable": true,
+          "minimum": -90,
+          "maximum": -50,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "frameTime",
+          "displayName": {
+            "zh-CN": "检测帧时间",
+            "en": "Frame Time"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 2000,
+          "presettable": true,
+          "minimum": 1,
+          "maximum": 5000,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "atkTime",
+          "displayName": {
+            "zh-CN": "启动时间",
+            "en": "Attack Time"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 500,
+          "presettable": true,
+          "minimum": 1,
+          "maximum": 3000,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "relTime",
+          "displayName": {
+            "zh-CN": "释放时间",
+            "en": "Release Time"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 300,
+          "presettable": true,
+          "minimum": 1,
+          "maximum": 3000,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 300,
+      "key": "mic.general",
+      "categoryId": 3,
+      "displayName": {
+        "zh-CN": "麦克风设置",
+        "en": "Microphone Settings"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "micEqJointDebugging",
+          "displayName": {
+            "zh-CN": "麦克风均衡器联调",
+            "en": "Microphone EQ Link"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 2,
+          "key": "micAVolume",
+          "displayName": {
+            "zh-CN": "麦克风 A 音量",
+            "en": "Microphone A Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 75,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "micBVolume",
+          "displayName": {
+            "zh-CN": "麦克风 B 音量",
+            "en": "Microphone B Volume"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 75,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "micFBX",
+          "displayName": {
+            "zh-CN": "防啸叫等级",
+            "en": "Feedback Suppression"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "options": [
+            {
+              "value": 0,
+              "key": "Off",
+              "displayName": {
+                "zh-CN": "关闭",
+                "en": "Off"
+              }
+            },
+            {
+              "value": 1,
+              "key": "Level1",
+              "displayName": {
+                "zh-CN": "等级 1",
+                "en": "Level 1"
+              }
+            },
+            {
+              "value": 2,
+              "key": "Level2",
+              "displayName": {
+                "zh-CN": "等级 2",
+                "en": "Level 2"
+              }
+            },
+            {
+              "value": 3,
+              "key": "Level3",
+              "displayName": {
+                "zh-CN": "等级 3",
+                "en": "Level 3"
+              }
+            },
+            {
+              "value": 4,
+              "key": "Level4",
+              "displayName": {
+                "zh-CN": "等级 4",
+                "en": "Level 4"
+              }
+            },
+            {
+              "value": 5,
+              "key": "Level5",
+              "displayName": {
+                "zh-CN": "等级 5",
+                "en": "Level 5"
+              }
+            },
+            {
+              "value": 6,
+              "key": "Level6",
+              "displayName": {
+                "zh-CN": "等级 6",
+                "en": "Level 6"
+              }
+            }
+          ],
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 5,
+          "key": "bass",
+          "displayName": {
+            "zh-CN": "低音",
+            "en": "Bass"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -12,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 6,
+          "key": "mid",
+          "displayName": {
+            "zh-CN": "中音",
+            "en": "Mid"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -12,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 7,
+          "key": "midFreq",
+          "displayName": {
+            "zh-CN": "中音频率",
+            "en": "Mid Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 1000,
+          "presettable": true,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 8,
+          "key": "treble",
+          "displayName": {
+            "zh-CN": "高音",
+            "en": "Treble"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -12,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 310,
+      "key": "mic.a_equalizer",
+      "categoryId": 3,
+      "displayName": {
+        "zh-CN": "麦克风 A 均衡器",
+        "en": "Microphone A Equalizer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 100,
+          "key": "band_1_type",
+          "displayName": {
+            "zh-CN": "频段 1 类型",
+            "en": "Band 1 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "HighPass",
+              "displayName": {
+                "zh-CN": "高通",
+                "en": "High Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 101,
+          "key": "band_1_frequency",
+          "displayName": {
+            "zh-CN": "频段 1 频率",
+            "en": "Band 1 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 102,
+          "key": "band_1_gain",
+          "displayName": {
+            "zh-CN": "频段 1 增益",
+            "en": "Band 1 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 103,
+          "key": "band_1_q",
+          "displayName": {
+            "zh-CN": "频段 1 Q 值",
+            "en": "Band 1 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 104,
+          "key": "band_1_peak_q",
+          "displayName": {
+            "zh-CN": "频段 1 峰值 Q",
+            "en": "Band 1 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 110,
+          "key": "band_2_type",
+          "displayName": {
+            "zh-CN": "频段 2 类型",
+            "en": "Band 2 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "Peak",
+              "displayName": {
+                "zh-CN": "峰值",
+                "en": "Peak"
+              }
+            },
+            {
+              "value": 1,
+              "key": "LowShelf",
+              "displayName": {
+                "zh-CN": "低架",
+                "en": "Low Shelf"
+              }
+            },
+            {
+              "value": 2,
+              "key": "HighShelf",
+              "displayName": {
+                "zh-CN": "高架",
+                "en": "High Shelf"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 111,
+          "key": "band_2_frequency",
+          "displayName": {
+            "zh-CN": "频段 2 频率",
+            "en": "Band 2 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 666,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 112,
+          "key": "band_2_gain",
+          "displayName": {
+            "zh-CN": "频段 2 增益",
+            "en": "Band 2 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 6,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 113,
+          "key": "band_2_q",
+          "displayName": {
+            "zh-CN": "频段 2 Q 值",
+            "en": "Band 2 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 114,
+          "key": "band_2_peak_q",
+          "displayName": {
+            "zh-CN": "频段 2 峰值 Q",
+            "en": "Band 2 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 120,
+          "key": "band_3_type",
+          "displayName": {
+            "zh-CN": "频段 3 类型",
+            "en": "Band 3 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "LowPass",
+              "displayName": {
+                "zh-CN": "低通",
+                "en": "Low Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 121,
+          "key": "band_3_frequency",
+          "displayName": {
+            "zh-CN": "频段 3 频率",
+            "en": "Band 3 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20000,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 122,
+          "key": "band_3_gain",
+          "displayName": {
+            "zh-CN": "频段 3 增益",
+            "en": "Band 3 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 123,
+          "key": "band_3_q",
+          "displayName": {
+            "zh-CN": "频段 3 Q 值",
+            "en": "Band 3 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 124,
+          "key": "band_3_peak_q",
+          "displayName": {
+            "zh-CN": "频段 3 峰值 Q",
+            "en": "Band 3 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 320,
+      "key": "mic.b_equalizer",
+      "categoryId": 3,
+      "displayName": {
+        "zh-CN": "麦克风 B 均衡器",
+        "en": "Microphone B Equalizer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 100,
+          "key": "band_1_type",
+          "displayName": {
+            "zh-CN": "频段 1 类型",
+            "en": "Band 1 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "HighPass",
+              "displayName": {
+                "zh-CN": "高通",
+                "en": "High Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 101,
+          "key": "band_1_frequency",
+          "displayName": {
+            "zh-CN": "频段 1 频率",
+            "en": "Band 1 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 102,
+          "key": "band_1_gain",
+          "displayName": {
+            "zh-CN": "频段 1 增益",
+            "en": "Band 1 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 103,
+          "key": "band_1_q",
+          "displayName": {
+            "zh-CN": "频段 1 Q 值",
+            "en": "Band 1 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 104,
+          "key": "band_1_peak_q",
+          "displayName": {
+            "zh-CN": "频段 1 峰值 Q",
+            "en": "Band 1 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 110,
+          "key": "band_2_type",
+          "displayName": {
+            "zh-CN": "频段 2 类型",
+            "en": "Band 2 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "Peak",
+              "displayName": {
+                "zh-CN": "峰值",
+                "en": "Peak"
+              }
+            },
+            {
+              "value": 1,
+              "key": "LowShelf",
+              "displayName": {
+                "zh-CN": "低架",
+                "en": "Low Shelf"
+              }
+            },
+            {
+              "value": 2,
+              "key": "HighShelf",
+              "displayName": {
+                "zh-CN": "高架",
+                "en": "High Shelf"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 111,
+          "key": "band_2_frequency",
+          "displayName": {
+            "zh-CN": "频段 2 频率",
+            "en": "Band 2 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 666,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 112,
+          "key": "band_2_gain",
+          "displayName": {
+            "zh-CN": "频段 2 增益",
+            "en": "Band 2 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 6,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 113,
+          "key": "band_2_q",
+          "displayName": {
+            "zh-CN": "频段 2 Q 值",
+            "en": "Band 2 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 114,
+          "key": "band_2_peak_q",
+          "displayName": {
+            "zh-CN": "频段 2 峰值 Q",
+            "en": "Band 2 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 120,
+          "key": "band_3_type",
+          "displayName": {
+            "zh-CN": "频段 3 类型",
+            "en": "Band 3 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "LowPass",
+              "displayName": {
+                "zh-CN": "低通",
+                "en": "Low Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 121,
+          "key": "band_3_frequency",
+          "displayName": {
+            "zh-CN": "频段 3 频率",
+            "en": "Band 3 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20000,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 122,
+          "key": "band_3_gain",
+          "displayName": {
+            "zh-CN": "频段 3 增益",
+            "en": "Band 3 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 123,
+          "key": "band_3_q",
+          "displayName": {
+            "zh-CN": "频段 3 Q 值",
+            "en": "Band 3 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 124,
+          "key": "band_3_peak_q",
+          "displayName": {
+            "zh-CN": "频段 3 峰值 Q",
+            "en": "Band 3 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 330,
+      "key": "mic.noise_gate",
+      "categoryId": 3,
+      "displayName": {
+        "zh-CN": "麦克风噪声门",
+        "en": "Microphone Noise Gate"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "gate",
+          "displayName": {
+            "zh-CN": "噪声门阈值",
+            "en": "Gate Threshold"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": -50,
+          "presettable": true,
+          "minimum": -90,
+          "maximum": -50,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "frameTime",
+          "displayName": {
+            "zh-CN": "检测帧时间",
+            "en": "Frame Time"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 2000,
+          "presettable": true,
+          "minimum": 1,
+          "maximum": 5000,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "atkTime",
+          "displayName": {
+            "zh-CN": "启动时间",
+            "en": "Attack Time"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 500,
+          "presettable": true,
+          "minimum": 1,
+          "maximum": 3000,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "relTime",
+          "displayName": {
+            "zh-CN": "释放时间",
+            "en": "Release Time"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 300,
+          "presettable": true,
+          "minimum": 1,
+          "maximum": 3000,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 340,
+      "key": "mic.compressor",
+      "categoryId": 3,
+      "displayName": {
+        "zh-CN": "麦克风压缩器",
+        "en": "Microphone Compressor"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "threshold",
+          "displayName": {
+            "zh-CN": "阈值",
+            "en": "Threshold"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": -1,
+          "presettable": true,
+          "minimum": -60,
+          "maximum": 0,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "ratio",
+          "displayName": {
+            "zh-CN": "压缩比",
+            "en": "Ratio"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 10,
+          "presettable": true,
+          "minimum": 2,
+          "maximum": 100,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "attack",
+          "displayName": {
+            "zh-CN": "启动时间",
+            "en": "Attack"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 50,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 500,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "release",
+          "displayName": {
+            "zh-CN": "释放时间",
+            "en": "Release"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 200,
+          "presettable": true,
+          "minimum": 50,
+          "maximum": 3000,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 400,
+      "key": "reverb.general",
+      "categoryId": 4,
+      "displayName": {
+        "zh-CN": "混响设置",
+        "en": "Reverb Settings"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "reverbLevel",
+          "displayName": {
+            "zh-CN": "混响电平",
+            "en": "Reverb Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "micDirectLevel",
+          "displayName": {
+            "zh-CN": "麦克风直达声电平",
+            "en": "Microphone Direct Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "reverbPredelay",
+          "displayName": {
+            "zh-CN": "混响预延时",
+            "en": "Reverb Predelay"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 200,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "reverbDecay",
+          "displayName": {
+            "zh-CN": "混响衰减时间",
+            "en": "Reverb Decay"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 2625,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 5000,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "reverbLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "混响电平反相",
+            "en": "Reverb Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 6,
+          "key": "micDirectLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "麦克风直达声反相",
+            "en": "Microphone Direct Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 410,
+      "key": "reverb.equalizer",
+      "categoryId": 4,
+      "displayName": {
+        "zh-CN": "混响均衡器",
+        "en": "Reverb Equalizer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 100,
+          "key": "band_1_type",
+          "displayName": {
+            "zh-CN": "频段 1 类型",
+            "en": "Band 1 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "HighPass",
+              "displayName": {
+                "zh-CN": "高通",
+                "en": "High Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 101,
+          "key": "band_1_frequency",
+          "displayName": {
+            "zh-CN": "频段 1 频率",
+            "en": "Band 1 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 102,
+          "key": "band_1_gain",
+          "displayName": {
+            "zh-CN": "频段 1 增益",
+            "en": "Band 1 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 103,
+          "key": "band_1_q",
+          "displayName": {
+            "zh-CN": "频段 1 Q 值",
+            "en": "Band 1 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 104,
+          "key": "band_1_peak_q",
+          "displayName": {
+            "zh-CN": "频段 1 峰值 Q",
+            "en": "Band 1 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 110,
+          "key": "band_2_type",
+          "displayName": {
+            "zh-CN": "频段 2 类型",
+            "en": "Band 2 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "Peak",
+              "displayName": {
+                "zh-CN": "峰值",
+                "en": "Peak"
+              }
+            },
+            {
+              "value": 1,
+              "key": "LowShelf",
+              "displayName": {
+                "zh-CN": "低架",
+                "en": "Low Shelf"
+              }
+            },
+            {
+              "value": 2,
+              "key": "HighShelf",
+              "displayName": {
+                "zh-CN": "高架",
+                "en": "High Shelf"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 111,
+          "key": "band_2_frequency",
+          "displayName": {
+            "zh-CN": "频段 2 频率",
+            "en": "Band 2 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 666,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 112,
+          "key": "band_2_gain",
+          "displayName": {
+            "zh-CN": "频段 2 增益",
+            "en": "Band 2 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 6,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 113,
+          "key": "band_2_q",
+          "displayName": {
+            "zh-CN": "频段 2 Q 值",
+            "en": "Band 2 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 114,
+          "key": "band_2_peak_q",
+          "displayName": {
+            "zh-CN": "频段 2 峰值 Q",
+            "en": "Band 2 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 120,
+          "key": "band_3_type",
+          "displayName": {
+            "zh-CN": "频段 3 类型",
+            "en": "Band 3 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "LowPass",
+              "displayName": {
+                "zh-CN": "低通",
+                "en": "Low Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 121,
+          "key": "band_3_frequency",
+          "displayName": {
+            "zh-CN": "频段 3 频率",
+            "en": "Band 3 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20000,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 122,
+          "key": "band_3_gain",
+          "displayName": {
+            "zh-CN": "频段 3 增益",
+            "en": "Band 3 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 123,
+          "key": "band_3_q",
+          "displayName": {
+            "zh-CN": "频段 3 Q 值",
+            "en": "Band 3 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 124,
+          "key": "band_3_peak_q",
+          "displayName": {
+            "zh-CN": "频段 3 峰值 Q",
+            "en": "Band 3 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 500,
+      "key": "echo.general",
+      "categoryId": 5,
+      "displayName": {
+        "zh-CN": "回声设置",
+        "en": "Echo Settings"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "echoLevel",
+          "displayName": {
+            "zh-CN": "回声电平",
+            "en": "Echo Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "micDirectLevel",
+          "displayName": {
+            "zh-CN": "麦克风直达声电平",
+            "en": "Microphone Direct Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "echoPredelay",
+          "displayName": {
+            "zh-CN": "回声预延时",
+            "en": "Echo Predelay"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 250,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "echoDelayTime",
+          "displayName": {
+            "zh-CN": "回声延时时间",
+            "en": "Echo Delay Time"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 200,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 500,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "echoRepeat",
+          "displayName": {
+            "zh-CN": "回声重复量",
+            "en": "Echo Repeat"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 60,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 90,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 6,
+          "key": "echoRightPredelay",
+          "displayName": {
+            "zh-CN": "右声道回声预延时",
+            "en": "Right Echo Predelay"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 50,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 7,
+          "key": "echoRightDelay",
+          "displayName": {
+            "zh-CN": "右声道回声延时差",
+            "en": "Right Echo Delay Offset"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -50,
+          "maximum": 50,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 8,
+          "key": "echoLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "回声电平反相",
+            "en": "Echo Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 9,
+          "key": "micDirectLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "麦克风直达声反相",
+            "en": "Microphone Direct Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 510,
+      "key": "echo.equalizer",
+      "categoryId": 5,
+      "displayName": {
+        "zh-CN": "回声均衡器",
+        "en": "Echo Equalizer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 100,
+          "key": "band_1_type",
+          "displayName": {
+            "zh-CN": "频段 1 类型",
+            "en": "Band 1 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "HighPass",
+              "displayName": {
+                "zh-CN": "高通",
+                "en": "High Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 101,
+          "key": "band_1_frequency",
+          "displayName": {
+            "zh-CN": "频段 1 频率",
+            "en": "Band 1 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 102,
+          "key": "band_1_gain",
+          "displayName": {
+            "zh-CN": "频段 1 增益",
+            "en": "Band 1 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 103,
+          "key": "band_1_q",
+          "displayName": {
+            "zh-CN": "频段 1 Q 值",
+            "en": "Band 1 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 104,
+          "key": "band_1_peak_q",
+          "displayName": {
+            "zh-CN": "频段 1 峰值 Q",
+            "en": "Band 1 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 110,
+          "key": "band_2_type",
+          "displayName": {
+            "zh-CN": "频段 2 类型",
+            "en": "Band 2 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "Peak",
+              "displayName": {
+                "zh-CN": "峰值",
+                "en": "Peak"
+              }
+            },
+            {
+              "value": 1,
+              "key": "LowShelf",
+              "displayName": {
+                "zh-CN": "低架",
+                "en": "Low Shelf"
+              }
+            },
+            {
+              "value": 2,
+              "key": "HighShelf",
+              "displayName": {
+                "zh-CN": "高架",
+                "en": "High Shelf"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 111,
+          "key": "band_2_frequency",
+          "displayName": {
+            "zh-CN": "频段 2 频率",
+            "en": "Band 2 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 666,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 112,
+          "key": "band_2_gain",
+          "displayName": {
+            "zh-CN": "频段 2 增益",
+            "en": "Band 2 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 6,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 113,
+          "key": "band_2_q",
+          "displayName": {
+            "zh-CN": "频段 2 Q 值",
+            "en": "Band 2 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 114,
+          "key": "band_2_peak_q",
+          "displayName": {
+            "zh-CN": "频段 2 峰值 Q",
+            "en": "Band 2 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 120,
+          "key": "band_3_type",
+          "displayName": {
+            "zh-CN": "频段 3 类型",
+            "en": "Band 3 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "LowPass",
+              "displayName": {
+                "zh-CN": "低通",
+                "en": "Low Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 121,
+          "key": "band_3_frequency",
+          "displayName": {
+            "zh-CN": "频段 3 频率",
+            "en": "Band 3 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20000,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 122,
+          "key": "band_3_gain",
+          "displayName": {
+            "zh-CN": "频段 3 增益",
+            "en": "Band 3 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 123,
+          "key": "band_3_q",
+          "displayName": {
+            "zh-CN": "频段 3 Q 值",
+            "en": "Band 3 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 124,
+          "key": "band_3_peak_q",
+          "displayName": {
+            "zh-CN": "频段 3 峰值 Q",
+            "en": "Band 3 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 600,
+      "key": "main_output.output",
+      "categoryId": 6,
+      "displayName": {
+        "zh-CN": "主输出",
+        "en": "Main Output"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "leftChannelVolume",
+          "displayName": {
+            "zh-CN": "左声道音量",
+            "en": "Left Channel Volume"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -70,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "rightChannelVolume",
+          "displayName": {
+            "zh-CN": "右声道音量",
+            "en": "Right Channel Volume"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -70,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "leftDelay",
+          "displayName": {
+            "zh-CN": "左声道延时",
+            "en": "Left Channel Delay"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 50,
+          "step": 0.1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "rightDelay",
+          "displayName": {
+            "zh-CN": "右声道延时",
+            "en": "Right Channel Delay"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 50,
+          "step": 0.1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "leftMute",
+          "displayName": {
+            "zh-CN": "左声道静音",
+            "en": "Left Channel Mute"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 6,
+          "key": "rightMute",
+          "displayName": {
+            "zh-CN": "右声道静音",
+            "en": "Right Channel Mute"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 7,
+          "key": "leftChannelVolumePhaseInversion",
+          "displayName": {
+            "zh-CN": "左声道反相",
+            "en": "Left Channel Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 8,
+          "key": "rightChannelVolumePhaseInversion",
+          "displayName": {
+            "zh-CN": "右声道反相",
+            "en": "Right Channel Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 610,
+      "key": "main_output.equalizer",
+      "categoryId": 6,
+      "displayName": {
+        "zh-CN": "主输出均衡器",
+        "en": "Main Output Equalizer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 100,
+          "key": "band_1_type",
+          "displayName": {
+            "zh-CN": "频段 1 类型",
+            "en": "Band 1 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "HighPass",
+              "displayName": {
+                "zh-CN": "高通",
+                "en": "High Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 101,
+          "key": "band_1_frequency",
+          "displayName": {
+            "zh-CN": "频段 1 频率",
+            "en": "Band 1 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 102,
+          "key": "band_1_gain",
+          "displayName": {
+            "zh-CN": "频段 1 增益",
+            "en": "Band 1 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 103,
+          "key": "band_1_q",
+          "displayName": {
+            "zh-CN": "频段 1 Q 值",
+            "en": "Band 1 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 104,
+          "key": "band_1_peak_q",
+          "displayName": {
+            "zh-CN": "频段 1 峰值 Q",
+            "en": "Band 1 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 110,
+          "key": "band_2_type",
+          "displayName": {
+            "zh-CN": "频段 2 类型",
+            "en": "Band 2 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "Peak",
+              "displayName": {
+                "zh-CN": "峰值",
+                "en": "Peak"
+              }
+            },
+            {
+              "value": 1,
+              "key": "LowShelf",
+              "displayName": {
+                "zh-CN": "低架",
+                "en": "Low Shelf"
+              }
+            },
+            {
+              "value": 2,
+              "key": "HighShelf",
+              "displayName": {
+                "zh-CN": "高架",
+                "en": "High Shelf"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 111,
+          "key": "band_2_frequency",
+          "displayName": {
+            "zh-CN": "频段 2 频率",
+            "en": "Band 2 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 666,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 112,
+          "key": "band_2_gain",
+          "displayName": {
+            "zh-CN": "频段 2 增益",
+            "en": "Band 2 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 6,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 113,
+          "key": "band_2_q",
+          "displayName": {
+            "zh-CN": "频段 2 Q 值",
+            "en": "Band 2 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 114,
+          "key": "band_2_peak_q",
+          "displayName": {
+            "zh-CN": "频段 2 峰值 Q",
+            "en": "Band 2 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 120,
+          "key": "band_3_type",
+          "displayName": {
+            "zh-CN": "频段 3 类型",
+            "en": "Band 3 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "LowPass",
+              "displayName": {
+                "zh-CN": "低通",
+                "en": "Low Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 121,
+          "key": "band_3_frequency",
+          "displayName": {
+            "zh-CN": "频段 3 频率",
+            "en": "Band 3 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20000,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 122,
+          "key": "band_3_gain",
+          "displayName": {
+            "zh-CN": "频段 3 增益",
+            "en": "Band 3 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 123,
+          "key": "band_3_q",
+          "displayName": {
+            "zh-CN": "频段 3 Q 值",
+            "en": "Band 3 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 124,
+          "key": "band_3_peak_q",
+          "displayName": {
+            "zh-CN": "频段 3 峰值 Q",
+            "en": "Band 3 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 620,
+      "key": "main_output.mixer",
+      "categoryId": 6,
+      "displayName": {
+        "zh-CN": "主输出混音器",
+        "en": "Main Output Mixer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "micDirectLevel",
+          "displayName": {
+            "zh-CN": "麦克风直达声电平",
+            "en": "Microphone Direct Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "musicLevel",
+          "displayName": {
+            "zh-CN": "音乐电平",
+            "en": "Music Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "reverbLevel",
+          "displayName": {
+            "zh-CN": "混响电平",
+            "en": "Reverb Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "echoLevel",
+          "displayName": {
+            "zh-CN": "回声电平",
+            "en": "Echo Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "micDirectLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "麦克风直达声反相",
+            "en": "Microphone Direct Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 6,
+          "key": "musicLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "音乐电平反相",
+            "en": "Music Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 7,
+          "key": "reverbLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "混响电平反相",
+            "en": "Reverb Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 8,
+          "key": "echoLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "回声电平反相",
+            "en": "Echo Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 630,
+      "key": "main_output.compressor",
+      "categoryId": 6,
+      "displayName": {
+        "zh-CN": "主输出压缩器",
+        "en": "Main Output Compressor"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "threshold",
+          "displayName": {
+            "zh-CN": "阈值",
+            "en": "Threshold"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": -1,
+          "presettable": true,
+          "minimum": -60,
+          "maximum": 0,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "ratio",
+          "displayName": {
+            "zh-CN": "压缩比",
+            "en": "Ratio"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 10,
+          "presettable": true,
+          "minimum": 2,
+          "maximum": 100,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "attack",
+          "displayName": {
+            "zh-CN": "启动时间",
+            "en": "Attack"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 50,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 500,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "release",
+          "displayName": {
+            "zh-CN": "释放时间",
+            "en": "Release"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 200,
+          "presettable": true,
+          "minimum": 50,
+          "maximum": 3000,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 700,
+      "key": "sub_output.output",
+      "categoryId": 7,
+      "displayName": {
+        "zh-CN": "超低音输出",
+        "en": "Sub Output"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "volume",
+          "displayName": {
+            "zh-CN": "音量",
+            "en": "Volume"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -70,
+          "maximum": 24,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "delay",
+          "displayName": {
+            "zh-CN": "延时",
+            "en": "Delay"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 50,
+          "step": 0.1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "mute",
+          "displayName": {
+            "zh-CN": "静音",
+            "en": "Mute"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 4,
+          "key": "volumePhaseInversion",
+          "displayName": {
+            "zh-CN": "输出反相",
+            "en": "Output Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 710,
+      "key": "sub_output.equalizer",
+      "categoryId": 7,
+      "displayName": {
+        "zh-CN": "超低音均衡器",
+        "en": "Sub Output Equalizer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 100,
+          "key": "band_1_type",
+          "displayName": {
+            "zh-CN": "频段 1 类型",
+            "en": "Band 1 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "HighPass",
+              "displayName": {
+                "zh-CN": "高通",
+                "en": "High Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 101,
+          "key": "band_1_frequency",
+          "displayName": {
+            "zh-CN": "频段 1 频率",
+            "en": "Band 1 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 102,
+          "key": "band_1_gain",
+          "displayName": {
+            "zh-CN": "频段 1 增益",
+            "en": "Band 1 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 103,
+          "key": "band_1_q",
+          "displayName": {
+            "zh-CN": "频段 1 Q 值",
+            "en": "Band 1 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 104,
+          "key": "band_1_peak_q",
+          "displayName": {
+            "zh-CN": "频段 1 峰值 Q",
+            "en": "Band 1 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 110,
+          "key": "band_2_type",
+          "displayName": {
+            "zh-CN": "频段 2 类型",
+            "en": "Band 2 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "Peak",
+              "displayName": {
+                "zh-CN": "峰值",
+                "en": "Peak"
+              }
+            },
+            {
+              "value": 1,
+              "key": "LowShelf",
+              "displayName": {
+                "zh-CN": "低架",
+                "en": "Low Shelf"
+              }
+            },
+            {
+              "value": 2,
+              "key": "HighShelf",
+              "displayName": {
+                "zh-CN": "高架",
+                "en": "High Shelf"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 111,
+          "key": "band_2_frequency",
+          "displayName": {
+            "zh-CN": "频段 2 频率",
+            "en": "Band 2 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 666,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 112,
+          "key": "band_2_gain",
+          "displayName": {
+            "zh-CN": "频段 2 增益",
+            "en": "Band 2 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 6,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 113,
+          "key": "band_2_q",
+          "displayName": {
+            "zh-CN": "频段 2 Q 值",
+            "en": "Band 2 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 114,
+          "key": "band_2_peak_q",
+          "displayName": {
+            "zh-CN": "频段 2 峰值 Q",
+            "en": "Band 2 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 120,
+          "key": "band_3_type",
+          "displayName": {
+            "zh-CN": "频段 3 类型",
+            "en": "Band 3 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "LowPass",
+              "displayName": {
+                "zh-CN": "低通",
+                "en": "Low Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 121,
+          "key": "band_3_frequency",
+          "displayName": {
+            "zh-CN": "频段 3 频率",
+            "en": "Band 3 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20000,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 122,
+          "key": "band_3_gain",
+          "displayName": {
+            "zh-CN": "频段 3 增益",
+            "en": "Band 3 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 123,
+          "key": "band_3_q",
+          "displayName": {
+            "zh-CN": "频段 3 Q 值",
+            "en": "Band 3 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 124,
+          "key": "band_3_peak_q",
+          "displayName": {
+            "zh-CN": "频段 3 峰值 Q",
+            "en": "Band 3 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 720,
+      "key": "sub_output.mixer",
+      "categoryId": 7,
+      "displayName": {
+        "zh-CN": "超低音混音器",
+        "en": "Sub Output Mixer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "micDirectLevel",
+          "displayName": {
+            "zh-CN": "麦克风直达声电平",
+            "en": "Microphone Direct Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "musicLevel",
+          "displayName": {
+            "zh-CN": "音乐电平",
+            "en": "Music Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "reverbLevel",
+          "displayName": {
+            "zh-CN": "混响电平",
+            "en": "Reverb Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "echoLevel",
+          "displayName": {
+            "zh-CN": "回声电平",
+            "en": "Echo Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "micDirectLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "麦克风直达声反相",
+            "en": "Microphone Direct Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 6,
+          "key": "musicLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "音乐电平反相",
+            "en": "Music Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 7,
+          "key": "reverbLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "混响电平反相",
+            "en": "Reverb Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 8,
+          "key": "echoLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "回声电平反相",
+            "en": "Echo Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 730,
+      "key": "sub_output.compressor",
+      "categoryId": 7,
+      "displayName": {
+        "zh-CN": "超低音压缩器",
+        "en": "Sub Output Compressor"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "threshold",
+          "displayName": {
+            "zh-CN": "阈值",
+            "en": "Threshold"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": -1,
+          "presettable": true,
+          "minimum": -60,
+          "maximum": 0,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "ratio",
+          "displayName": {
+            "zh-CN": "压缩比",
+            "en": "Ratio"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 10,
+          "presettable": true,
+          "minimum": 2,
+          "maximum": 100,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "attack",
+          "displayName": {
+            "zh-CN": "启动时间",
+            "en": "Attack"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 50,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 500,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "release",
+          "displayName": {
+            "zh-CN": "释放时间",
+            "en": "Release"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 200,
+          "presettable": true,
+          "minimum": 50,
+          "maximum": 3000,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 800,
+      "key": "center.output",
+      "categoryId": 8,
+      "displayName": {
+        "zh-CN": "中置输出",
+        "en": "Center Output"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "volume",
+          "displayName": {
+            "zh-CN": "音量",
+            "en": "Volume"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -70,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "delay",
+          "displayName": {
+            "zh-CN": "延时",
+            "en": "Delay"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 50,
+          "step": 0.1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "mute",
+          "displayName": {
+            "zh-CN": "静音",
+            "en": "Mute"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 4,
+          "key": "volumePhaseInversion",
+          "displayName": {
+            "zh-CN": "输出反相",
+            "en": "Output Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 810,
+      "key": "center.equalizer",
+      "categoryId": 8,
+      "displayName": {
+        "zh-CN": "中置均衡器",
+        "en": "Center Equalizer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 100,
+          "key": "band_1_type",
+          "displayName": {
+            "zh-CN": "频段 1 类型",
+            "en": "Band 1 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "HighPass",
+              "displayName": {
+                "zh-CN": "高通",
+                "en": "High Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 101,
+          "key": "band_1_frequency",
+          "displayName": {
+            "zh-CN": "频段 1 频率",
+            "en": "Band 1 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 102,
+          "key": "band_1_gain",
+          "displayName": {
+            "zh-CN": "频段 1 增益",
+            "en": "Band 1 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 103,
+          "key": "band_1_q",
+          "displayName": {
+            "zh-CN": "频段 1 Q 值",
+            "en": "Band 1 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 104,
+          "key": "band_1_peak_q",
+          "displayName": {
+            "zh-CN": "频段 1 峰值 Q",
+            "en": "Band 1 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 110,
+          "key": "band_2_type",
+          "displayName": {
+            "zh-CN": "频段 2 类型",
+            "en": "Band 2 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "Peak",
+              "displayName": {
+                "zh-CN": "峰值",
+                "en": "Peak"
+              }
+            },
+            {
+              "value": 1,
+              "key": "LowShelf",
+              "displayName": {
+                "zh-CN": "低架",
+                "en": "Low Shelf"
+              }
+            },
+            {
+              "value": 2,
+              "key": "HighShelf",
+              "displayName": {
+                "zh-CN": "高架",
+                "en": "High Shelf"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 111,
+          "key": "band_2_frequency",
+          "displayName": {
+            "zh-CN": "频段 2 频率",
+            "en": "Band 2 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 666,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 112,
+          "key": "band_2_gain",
+          "displayName": {
+            "zh-CN": "频段 2 增益",
+            "en": "Band 2 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 6,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 113,
+          "key": "band_2_q",
+          "displayName": {
+            "zh-CN": "频段 2 Q 值",
+            "en": "Band 2 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 114,
+          "key": "band_2_peak_q",
+          "displayName": {
+            "zh-CN": "频段 2 峰值 Q",
+            "en": "Band 2 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 120,
+          "key": "band_3_type",
+          "displayName": {
+            "zh-CN": "频段 3 类型",
+            "en": "Band 3 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "LowPass",
+              "displayName": {
+                "zh-CN": "低通",
+                "en": "Low Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 121,
+          "key": "band_3_frequency",
+          "displayName": {
+            "zh-CN": "频段 3 频率",
+            "en": "Band 3 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20000,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 122,
+          "key": "band_3_gain",
+          "displayName": {
+            "zh-CN": "频段 3 增益",
+            "en": "Band 3 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 123,
+          "key": "band_3_q",
+          "displayName": {
+            "zh-CN": "频段 3 Q 值",
+            "en": "Band 3 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 124,
+          "key": "band_3_peak_q",
+          "displayName": {
+            "zh-CN": "频段 3 峰值 Q",
+            "en": "Band 3 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 820,
+      "key": "center.mixer",
+      "categoryId": 8,
+      "displayName": {
+        "zh-CN": "中置混音器",
+        "en": "Center Mixer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "micDirectLevel",
+          "displayName": {
+            "zh-CN": "麦克风直达声电平",
+            "en": "Microphone Direct Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "musicLevel",
+          "displayName": {
+            "zh-CN": "音乐电平",
+            "en": "Music Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "reverbLevel",
+          "displayName": {
+            "zh-CN": "混响电平",
+            "en": "Reverb Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "echoLevel",
+          "displayName": {
+            "zh-CN": "回声电平",
+            "en": "Echo Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "micDirectLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "麦克风直达声反相",
+            "en": "Microphone Direct Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 6,
+          "key": "musicLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "音乐电平反相",
+            "en": "Music Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 7,
+          "key": "reverbLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "混响电平反相",
+            "en": "Reverb Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 8,
+          "key": "echoLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "回声电平反相",
+            "en": "Echo Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 830,
+      "key": "center.compressor",
+      "categoryId": 8,
+      "displayName": {
+        "zh-CN": "中置压缩器",
+        "en": "Center Compressor"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "threshold",
+          "displayName": {
+            "zh-CN": "阈值",
+            "en": "Threshold"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": -1,
+          "presettable": true,
+          "minimum": -60,
+          "maximum": 0,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "ratio",
+          "displayName": {
+            "zh-CN": "压缩比",
+            "en": "Ratio"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 10,
+          "presettable": true,
+          "minimum": 2,
+          "maximum": 100,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "attack",
+          "displayName": {
+            "zh-CN": "启动时间",
+            "en": "Attack"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 50,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 500,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "release",
+          "displayName": {
+            "zh-CN": "释放时间",
+            "en": "Release"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 200,
+          "presettable": true,
+          "minimum": 50,
+          "maximum": 3000,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 900,
+      "key": "surround.output",
+      "categoryId": 9,
+      "displayName": {
+        "zh-CN": "环绕输出",
+        "en": "Surround Output"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "leftChannelVolume",
+          "displayName": {
+            "zh-CN": "左声道音量",
+            "en": "Left Channel Volume"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -70,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "rightChannelVolume",
+          "displayName": {
+            "zh-CN": "右声道音量",
+            "en": "Right Channel Volume"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": -70,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "leftDelay",
+          "displayName": {
+            "zh-CN": "左声道延时",
+            "en": "Left Channel Delay"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 50,
+          "step": 0.1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "rightDelay",
+          "displayName": {
+            "zh-CN": "右声道延时",
+            "en": "Right Channel Delay"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 50,
+          "step": 0.1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "leftMute",
+          "displayName": {
+            "zh-CN": "左声道静音",
+            "en": "Left Channel Mute"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 6,
+          "key": "rightMute",
+          "displayName": {
+            "zh-CN": "右声道静音",
+            "en": "Right Channel Mute"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 7,
+          "key": "leftChannelVolumePhaseInversion",
+          "displayName": {
+            "zh-CN": "左声道反相",
+            "en": "Left Channel Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 8,
+          "key": "rightChannelVolumePhaseInversion",
+          "displayName": {
+            "zh-CN": "右声道反相",
+            "en": "Right Channel Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 910,
+      "key": "surround.equalizer",
+      "categoryId": 9,
+      "displayName": {
+        "zh-CN": "环绕均衡器",
+        "en": "Surround Equalizer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 100,
+          "key": "band_1_type",
+          "displayName": {
+            "zh-CN": "频段 1 类型",
+            "en": "Band 1 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "HighPass",
+              "displayName": {
+                "zh-CN": "高通",
+                "en": "High Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 101,
+          "key": "band_1_frequency",
+          "displayName": {
+            "zh-CN": "频段 1 频率",
+            "en": "Band 1 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 102,
+          "key": "band_1_gain",
+          "displayName": {
+            "zh-CN": "频段 1 增益",
+            "en": "Band 1 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 103,
+          "key": "band_1_q",
+          "displayName": {
+            "zh-CN": "频段 1 Q 值",
+            "en": "Band 1 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 104,
+          "key": "band_1_peak_q",
+          "displayName": {
+            "zh-CN": "频段 1 峰值 Q",
+            "en": "Band 1 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 110,
+          "key": "band_2_type",
+          "displayName": {
+            "zh-CN": "频段 2 类型",
+            "en": "Band 2 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "Peak",
+              "displayName": {
+                "zh-CN": "峰值",
+                "en": "Peak"
+              }
+            },
+            {
+              "value": 1,
+              "key": "LowShelf",
+              "displayName": {
+                "zh-CN": "低架",
+                "en": "Low Shelf"
+              }
+            },
+            {
+              "value": 2,
+              "key": "HighShelf",
+              "displayName": {
+                "zh-CN": "高架",
+                "en": "High Shelf"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 111,
+          "key": "band_2_frequency",
+          "displayName": {
+            "zh-CN": "频段 2 频率",
+            "en": "Band 2 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 666,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 112,
+          "key": "band_2_gain",
+          "displayName": {
+            "zh-CN": "频段 2 增益",
+            "en": "Band 2 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 6,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 113,
+          "key": "band_2_q",
+          "displayName": {
+            "zh-CN": "频段 2 Q 值",
+            "en": "Band 2 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 114,
+          "key": "band_2_peak_q",
+          "displayName": {
+            "zh-CN": "频段 2 峰值 Q",
+            "en": "Band 2 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 120,
+          "key": "band_3_type",
+          "displayName": {
+            "zh-CN": "频段 3 类型",
+            "en": "Band 3 Type"
+          },
+          "type": "enum",
+          "access": "readWrite",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "key": "LowPass",
+              "displayName": {
+                "zh-CN": "低通",
+                "en": "Low Pass"
+              }
+            }
+          ],
+          "presettable": true,
+          "ui": {
+            "control": "select"
+          }
+        },
+        {
+          "id": 121,
+          "key": "band_3_frequency",
+          "displayName": {
+            "zh-CN": "频段 3 频率",
+            "en": "Band 3 Frequency"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 20000,
+          "minimum": 20,
+          "maximum": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "presettable": true,
+          "ui": {
+            "control": "slider",
+            "scale": "logarithmic"
+          }
+        },
+        {
+          "id": 122,
+          "key": "band_3_gain",
+          "displayName": {
+            "zh-CN": "频段 3 增益",
+            "en": "Band 3 Gain"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0,
+          "minimum": -18,
+          "maximum": 12,
+          "step": 0.1,
+          "unit": "dB",
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 123,
+          "key": "band_3_q",
+          "displayName": {
+            "zh-CN": "频段 3 Q 值",
+            "en": "Band 3 Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 2,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 124,
+          "key": "band_3_peak_q",
+          "displayName": {
+            "zh-CN": "频段 3 峰值 Q",
+            "en": "Band 3 Peak Q"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": 1,
+          "minimum": 0.1,
+          "maximum": 25,
+          "step": 0.1,
+          "presettable": true,
+          "ui": {
+            "control": "slider"
+          }
+        }
+      ]
+    },
+    {
+      "id": 920,
+      "key": "surround.mixer",
+      "categoryId": 9,
+      "displayName": {
+        "zh-CN": "环绕混音器",
+        "en": "Surround Mixer"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "micDirectLevel",
+          "displayName": {
+            "zh-CN": "麦克风直达声电平",
+            "en": "Microphone Direct Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "musicLevel",
+          "displayName": {
+            "zh-CN": "音乐电平",
+            "en": "Music Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "reverbLevel",
+          "displayName": {
+            "zh-CN": "混响电平",
+            "en": "Reverb Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "echoLevel",
+          "displayName": {
+            "zh-CN": "回声电平",
+            "en": "Echo Level"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 100,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "step": 1,
+          "unit": "%",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "micDirectLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "麦克风直达声反相",
+            "en": "Microphone Direct Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 6,
+          "key": "musicLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "音乐电平反相",
+            "en": "Music Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 7,
+          "key": "reverbLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "混响电平反相",
+            "en": "Reverb Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        },
+        {
+          "id": 8,
+          "key": "echoLevelPhaseInversion",
+          "displayName": {
+            "zh-CN": "回声电平反相",
+            "en": "Echo Level Phase Inversion"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "unit": "%",
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": 930,
+      "key": "surround.compressor",
+      "categoryId": 9,
+      "displayName": {
+        "zh-CN": "环绕压缩器",
+        "en": "Surround Compressor"
+      },
+      "parameters": [
+        {
+          "id": 1,
+          "key": "threshold",
+          "displayName": {
+            "zh-CN": "阈值",
+            "en": "Threshold"
+          },
+          "type": "number",
+          "access": "readWrite",
+          "default": -1,
+          "presettable": true,
+          "minimum": -60,
+          "maximum": 0,
+          "step": 0.1,
+          "unit": "dB",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 2,
+          "key": "ratio",
+          "displayName": {
+            "zh-CN": "压缩比",
+            "en": "Ratio"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 10,
+          "presettable": true,
+          "minimum": 2,
+          "maximum": 100,
+          "step": 1,
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 3,
+          "key": "attack",
+          "displayName": {
+            "zh-CN": "启动时间",
+            "en": "Attack"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 50,
+          "presettable": true,
+          "minimum": 0,
+          "maximum": 500,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 4,
+          "key": "release",
+          "displayName": {
+            "zh-CN": "释放时间",
+            "en": "Release"
+          },
+          "type": "int",
+          "access": "readWrite",
+          "default": 200,
+          "presettable": true,
+          "minimum": 50,
+          "maximum": 3000,
+          "step": 1,
+          "unit": "ms",
+          "ui": {
+            "control": "slider"
+          }
+        },
+        {
+          "id": 5,
+          "key": "bypass",
+          "displayName": {
+            "zh-CN": "旁路",
+            "en": "Bypass"
+          },
+          "type": "bool",
+          "access": "readWrite",
+          "default": false,
+          "presettable": true,
+          "ui": {
+            "control": "switch"
+          }
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "system",
+      "categoryId": 1,
+      "route": "/system",
+      "displayName": {
+        "zh-CN": "系统",
+        "en": "System"
+      },
+      "sections": [
+        {
+          "id": "system_general",
+          "displayName": {
+            "zh-CN": "系统设置",
+            "en": "System Settings"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 100,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 5
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 6
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 7
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 8
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 9
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 10
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 11
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 12
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 13
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 14
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 15
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 16
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 17
+            },
+            {
+              "resourceId": 100,
+              "parameterId": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "categoryId": 2,
+      "route": "/music",
+      "displayName": {
+        "zh-CN": "音乐",
+        "en": "Music"
+      },
+      "sections": [
+        {
+          "id": "music_general",
+          "displayName": {
+            "zh-CN": "音乐设置",
+            "en": "Music Settings"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 200,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 200,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 200,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 200,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 200,
+              "parameterId": 5
+            },
+            {
+              "resourceId": 200,
+              "parameterId": 6
+            },
+            {
+              "resourceId": 200,
+              "parameterId": 7
+            },
+            {
+              "resourceId": 200,
+              "parameterId": 8
+            },
+            {
+              "resourceId": 200,
+              "parameterId": 9
+            }
+          ]
+        },
+        {
+          "id": "music_equalizer",
+          "displayName": {
+            "zh-CN": "音乐均衡器",
+            "en": "Music Equalizer"
+          },
+          "layout": "equalizer",
+          "items": [
+            {
+              "resourceId": 210,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 100
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 101
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 102
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 103
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 104
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 110
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 111
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 112
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 113
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 114
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 120
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 121
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 122
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 123
+            },
+            {
+              "resourceId": 210,
+              "parameterId": 124
+            }
+          ]
+        },
+        {
+          "id": "music_noise_gate",
+          "displayName": {
+            "zh-CN": "音乐噪声门",
+            "en": "Music Noise Gate"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 220,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 220,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 220,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 220,
+              "parameterId": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mic",
+      "categoryId": 3,
+      "route": "/mic",
+      "displayName": {
+        "zh-CN": "麦克风",
+        "en": "Microphone"
+      },
+      "sections": [
+        {
+          "id": "mic_general",
+          "displayName": {
+            "zh-CN": "麦克风设置",
+            "en": "Microphone Settings"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 300,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 300,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 300,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 300,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 300,
+              "parameterId": 5
+            },
+            {
+              "resourceId": 300,
+              "parameterId": 6
+            },
+            {
+              "resourceId": 300,
+              "parameterId": 7
+            },
+            {
+              "resourceId": 300,
+              "parameterId": 8
+            }
+          ]
+        },
+        {
+          "id": "mic_a_equalizer",
+          "displayName": {
+            "zh-CN": "麦克风 A 均衡器",
+            "en": "Microphone A Equalizer"
+          },
+          "layout": "equalizer",
+          "items": [
+            {
+              "resourceId": 310,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 100
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 101
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 102
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 103
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 104
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 110
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 111
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 112
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 113
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 114
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 120
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 121
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 122
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 123
+            },
+            {
+              "resourceId": 310,
+              "parameterId": 124
+            }
+          ]
+        },
+        {
+          "id": "mic_b_equalizer",
+          "displayName": {
+            "zh-CN": "麦克风 B 均衡器",
+            "en": "Microphone B Equalizer"
+          },
+          "layout": "equalizer",
+          "items": [
+            {
+              "resourceId": 320,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 100
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 101
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 102
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 103
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 104
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 110
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 111
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 112
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 113
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 114
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 120
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 121
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 122
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 123
+            },
+            {
+              "resourceId": 320,
+              "parameterId": 124
+            }
+          ]
+        },
+        {
+          "id": "mic_noise_gate",
+          "displayName": {
+            "zh-CN": "麦克风噪声门",
+            "en": "Microphone Noise Gate"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 330,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 330,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 330,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 330,
+              "parameterId": 4
+            }
+          ]
+        },
+        {
+          "id": "mic_compressor",
+          "displayName": {
+            "zh-CN": "麦克风压缩器",
+            "en": "Microphone Compressor"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 340,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 340,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 340,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 340,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 340,
+              "parameterId": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reverb",
+      "categoryId": 4,
+      "route": "/reverb",
+      "displayName": {
+        "zh-CN": "混响",
+        "en": "Reverb"
+      },
+      "sections": [
+        {
+          "id": "reverb_general",
+          "displayName": {
+            "zh-CN": "混响设置",
+            "en": "Reverb Settings"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 400,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 400,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 400,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 400,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 400,
+              "parameterId": 5
+            },
+            {
+              "resourceId": 400,
+              "parameterId": 6
+            }
+          ]
+        },
+        {
+          "id": "reverb_equalizer",
+          "displayName": {
+            "zh-CN": "混响均衡器",
+            "en": "Reverb Equalizer"
+          },
+          "layout": "equalizer",
+          "items": [
+            {
+              "resourceId": 410,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 100
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 101
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 102
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 103
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 104
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 110
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 111
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 112
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 113
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 114
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 120
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 121
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 122
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 123
+            },
+            {
+              "resourceId": 410,
+              "parameterId": 124
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echo",
+      "categoryId": 5,
+      "route": "/echo",
+      "displayName": {
+        "zh-CN": "回声",
+        "en": "Echo"
+      },
+      "sections": [
+        {
+          "id": "echo_general",
+          "displayName": {
+            "zh-CN": "回声设置",
+            "en": "Echo Settings"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 500,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 500,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 500,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 500,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 500,
+              "parameterId": 5
+            },
+            {
+              "resourceId": 500,
+              "parameterId": 6
+            },
+            {
+              "resourceId": 500,
+              "parameterId": 7
+            },
+            {
+              "resourceId": 500,
+              "parameterId": 8
+            },
+            {
+              "resourceId": 500,
+              "parameterId": 9
+            }
+          ]
+        },
+        {
+          "id": "echo_equalizer",
+          "displayName": {
+            "zh-CN": "回声均衡器",
+            "en": "Echo Equalizer"
+          },
+          "layout": "equalizer",
+          "items": [
+            {
+              "resourceId": 510,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 100
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 101
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 102
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 103
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 104
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 110
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 111
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 112
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 113
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 114
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 120
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 121
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 122
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 123
+            },
+            {
+              "resourceId": 510,
+              "parameterId": 124
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "main_output",
+      "categoryId": 6,
+      "route": "/main-output",
+      "displayName": {
+        "zh-CN": "主输出",
+        "en": "Main Output"
+      },
+      "sections": [
+        {
+          "id": "main_output_output",
+          "displayName": {
+            "zh-CN": "主输出",
+            "en": "Main Output"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 600,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 600,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 600,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 600,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 600,
+              "parameterId": 5
+            },
+            {
+              "resourceId": 600,
+              "parameterId": 6
+            },
+            {
+              "resourceId": 600,
+              "parameterId": 7
+            },
+            {
+              "resourceId": 600,
+              "parameterId": 8
+            }
+          ]
+        },
+        {
+          "id": "main_output_equalizer",
+          "displayName": {
+            "zh-CN": "主输出均衡器",
+            "en": "Main Output Equalizer"
+          },
+          "layout": "equalizer",
+          "items": [
+            {
+              "resourceId": 610,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 100
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 101
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 102
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 103
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 104
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 110
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 111
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 112
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 113
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 114
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 120
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 121
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 122
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 123
+            },
+            {
+              "resourceId": 610,
+              "parameterId": 124
+            }
+          ]
+        },
+        {
+          "id": "main_output_mixer",
+          "displayName": {
+            "zh-CN": "主输出混音器",
+            "en": "Main Output Mixer"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 620,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 620,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 620,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 620,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 620,
+              "parameterId": 5
+            },
+            {
+              "resourceId": 620,
+              "parameterId": 6
+            },
+            {
+              "resourceId": 620,
+              "parameterId": 7
+            },
+            {
+              "resourceId": 620,
+              "parameterId": 8
+            }
+          ]
+        },
+        {
+          "id": "main_output_compressor",
+          "displayName": {
+            "zh-CN": "主输出压缩器",
+            "en": "Main Output Compressor"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 630,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 630,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 630,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 630,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 630,
+              "parameterId": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub_output",
+      "categoryId": 7,
+      "route": "/sub-output",
+      "displayName": {
+        "zh-CN": "超低音输出",
+        "en": "Sub Output"
+      },
+      "sections": [
+        {
+          "id": "sub_output_output",
+          "displayName": {
+            "zh-CN": "超低音输出",
+            "en": "Sub Output"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 700,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 700,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 700,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 700,
+              "parameterId": 4
+            }
+          ]
+        },
+        {
+          "id": "sub_output_equalizer",
+          "displayName": {
+            "zh-CN": "超低音均衡器",
+            "en": "Sub Output Equalizer"
+          },
+          "layout": "equalizer",
+          "items": [
+            {
+              "resourceId": 710,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 100
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 101
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 102
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 103
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 104
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 110
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 111
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 112
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 113
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 114
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 120
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 121
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 122
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 123
+            },
+            {
+              "resourceId": 710,
+              "parameterId": 124
+            }
+          ]
+        },
+        {
+          "id": "sub_output_mixer",
+          "displayName": {
+            "zh-CN": "超低音混音器",
+            "en": "Sub Output Mixer"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 720,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 720,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 720,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 720,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 720,
+              "parameterId": 5
+            },
+            {
+              "resourceId": 720,
+              "parameterId": 6
+            },
+            {
+              "resourceId": 720,
+              "parameterId": 7
+            },
+            {
+              "resourceId": 720,
+              "parameterId": 8
+            }
+          ]
+        },
+        {
+          "id": "sub_output_compressor",
+          "displayName": {
+            "zh-CN": "超低音压缩器",
+            "en": "Sub Output Compressor"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 730,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 730,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 730,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 730,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 730,
+              "parameterId": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "center",
+      "categoryId": 8,
+      "route": "/center",
+      "displayName": {
+        "zh-CN": "中置输出",
+        "en": "Center"
+      },
+      "sections": [
+        {
+          "id": "center_output",
+          "displayName": {
+            "zh-CN": "中置输出",
+            "en": "Center Output"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 800,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 800,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 800,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 800,
+              "parameterId": 4
+            }
+          ]
+        },
+        {
+          "id": "center_equalizer",
+          "displayName": {
+            "zh-CN": "中置均衡器",
+            "en": "Center Equalizer"
+          },
+          "layout": "equalizer",
+          "items": [
+            {
+              "resourceId": 810,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 100
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 101
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 102
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 103
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 104
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 110
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 111
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 112
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 113
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 114
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 120
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 121
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 122
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 123
+            },
+            {
+              "resourceId": 810,
+              "parameterId": 124
+            }
+          ]
+        },
+        {
+          "id": "center_mixer",
+          "displayName": {
+            "zh-CN": "中置混音器",
+            "en": "Center Mixer"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 820,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 820,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 820,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 820,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 820,
+              "parameterId": 5
+            },
+            {
+              "resourceId": 820,
+              "parameterId": 6
+            },
+            {
+              "resourceId": 820,
+              "parameterId": 7
+            },
+            {
+              "resourceId": 820,
+              "parameterId": 8
+            }
+          ]
+        },
+        {
+          "id": "center_compressor",
+          "displayName": {
+            "zh-CN": "中置压缩器",
+            "en": "Center Compressor"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 830,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 830,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 830,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 830,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 830,
+              "parameterId": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "surround",
+      "categoryId": 9,
+      "route": "/surround",
+      "displayName": {
+        "zh-CN": "环绕输出",
+        "en": "Surround"
+      },
+      "sections": [
+        {
+          "id": "surround_output",
+          "displayName": {
+            "zh-CN": "环绕输出",
+            "en": "Surround Output"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 900,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 900,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 900,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 900,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 900,
+              "parameterId": 5
+            },
+            {
+              "resourceId": 900,
+              "parameterId": 6
+            },
+            {
+              "resourceId": 900,
+              "parameterId": 7
+            },
+            {
+              "resourceId": 900,
+              "parameterId": 8
+            }
+          ]
+        },
+        {
+          "id": "surround_equalizer",
+          "displayName": {
+            "zh-CN": "环绕均衡器",
+            "en": "Surround Equalizer"
+          },
+          "layout": "equalizer",
+          "items": [
+            {
+              "resourceId": 910,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 100
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 101
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 102
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 103
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 104
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 110
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 111
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 112
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 113
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 114
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 120
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 121
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 122
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 123
+            },
+            {
+              "resourceId": 910,
+              "parameterId": 124
+            }
+          ]
+        },
+        {
+          "id": "surround_mixer",
+          "displayName": {
+            "zh-CN": "环绕混音器",
+            "en": "Surround Mixer"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 920,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 920,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 920,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 920,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 920,
+              "parameterId": 5
+            },
+            {
+              "resourceId": 920,
+              "parameterId": 6
+            },
+            {
+              "resourceId": 920,
+              "parameterId": 7
+            },
+            {
+              "resourceId": 920,
+              "parameterId": 8
+            }
+          ]
+        },
+        {
+          "id": "surround_compressor",
+          "displayName": {
+            "zh-CN": "环绕压缩器",
+            "en": "Surround Compressor"
+          },
+          "layout": "form",
+          "items": [
+            {
+              "resourceId": 930,
+              "parameterId": 1
+            },
+            {
+              "resourceId": 930,
+              "parameterId": 2
+            },
+            {
+              "resourceId": 930,
+              "parameterId": 3
+            },
+            {
+              "resourceId": 930,
+              "parameterId": 4
+            },
+            {
+              "resourceId": 930,
+              "parameterId": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
