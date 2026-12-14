@@ -1,0 +1,75 @@
+{
+  // JSONC is only the authoring format. The device stores compact JSON in gzip.
+  "ui_schema_version": 1,
+  "model_id": "ffeeddccbbaa99887766554433221100",
+  "pages": [
+    {
+      "id": "output_page",
+      "title": "输出",
+      "children": [
+        {
+          "id": "output_section",
+          "type": "section",
+          "title": "主输出",
+          "children": [
+            {"id": "output_help", "type": "text", "text": "调节主输出。参数范围和单位由设备模型提供。"},
+            {
+              "id": "gain_grid",
+              "type": "grid",
+              "max_columns": 2,
+              "min_item_width": 240,
+              "children": [
+                {"id": "left_gain", "type": "slider", "label": "左声道增益", "binding": {"group_id": 100, "property_id": 1}},
+                {"id": "right_gain", "type": "slider", "label": "右声道增益", "binding": {"group_id": 101, "property_id": 1}},
+                {"id": "left_delay", "type": "number", "label": "左声道延时", "binding": {"group_id": 100, "property_id": 2}},
+                {"id": "left_mute", "type": "switch", "label": "左声道静音", "binding": {"group_id": 100, "property_id": 3}}
+              ]
+            },
+            {"id": "output_peak", "type": "meter", "label": "输出峰值", "binding": {"group_id": 500, "property_id": 1}}
+          ]
+        },
+        {"id": "scene_mode", "type": "select", "label": "场景选择方式", "binding": {"group_id": 300, "property_id": 1}},
+        {
+          "id": "auto_threshold",
+          "type": "slider",
+          "label": "自动切换阈值",
+          "binding": {"group_id": 300, "property_id": 4},
+          "visible_when": {"binding": {"group_id": 300, "property_id": 1}, "op": "eq", "value": 1}
+        }
+      ]
+    },
+    {
+      "id": "eq_page",
+      "title": "均衡器与频谱",
+      "children": [
+        {"id": "music_eq", "type": "eq", "label": "音乐均衡器", "bank_group_id": 40, "band_group_ids": [41, 42]},
+        {
+          "id": "reset_first_band",
+          "type": "action_button",
+          "label": "恢复第一段参数",
+          "action": {
+            "op": "reset_properties",
+            "targets": [
+              {"group_id": 41, "property_id": 2},
+              {"group_id": 41, "property_id": 3},
+              {"group_id": 41, "property_id": 4}
+            ]
+          }
+        },
+        // The spectrum widget receives final device levels; no host signal analysis.
+        {"id": "main_spectrum", "type": "spectrum", "label": "输出频谱", "spectrum_id": 1, "interval_ms": 100}
+      ]
+    },
+    {
+      "id": "settings_page",
+      "title": "设备与预设",
+      "children": [
+        {"id": "device_name", "type": "text_input", "label": "设备名称", "binding": {"group_id": 1, "property_id": 1}},
+        {"id": "panel_lock", "type": "switch", "label": "面板锁定", "binding": {"group_id": 1, "property_id": 3}},
+        {"id": "settings_save", "type": "action_button", "label": "保存设备设置", "action": {"op": "save_settings"}},
+        {"id": "active_preset", "type": "value", "label": "当前预设槽位", "binding": {"group_id": 301, "property_id": 1}},
+        {"id": "preset_manager", "type": "presets", "label": "预设管理"}
+      ]
+    }
+  ]
+}
