@@ -1,0 +1,419 @@
+syntax = "proto3";
+
+package ucp;
+
+// UCP 1.0-draft, 2026-09-09. Independent protocol, no authentication/encryption.
+// Payload only: method/kind/session/id/status/length/CRC live in the Record header.
+// No gRPC, Any, Struct, or extra delimited-message length prefix is used.
+// `optional` preserves presence. Unless marked "may omit" below, singular fields
+// are REQUIRED BY UCP, even when their value is zero/false/empty.
+// Limits and conditional rules: PROTOCOL.md/MODEL.md/SPECTRUM.md/UI.md.
+// A value oneof must select exactly one member, including explicit zero/false.
+
+message Empty {}
+
+message GroupRevision {
+  optional uint32 group_id = 1;
+  optional uint32 group_rev = 2;
+}
+
+message ParameterAddress {
+  optional uint32 group_id = 1;
+  optional uint32 property_id = 2;
+}
+
+message ParameterValue {
+  oneof value {
+    sint32 int_value = 1;
+    bool bool_value = 2;
+    uint32 enum_value = 3;
+    string text_value = 4;
+    bytes bytes_value = 5;
+  }
+}
+
+// WRITE entries, actual values, and meter samples. Value is inline for compactness.
+message ParameterEntry {
+  optional uint32 group_id = 1;
+  optional uint32 property_id = 2;
+  oneof value {
+    sint32 int_value = 3;
+    bool bool_value = 4;
+    uint32 enum_value = 5;
+    string text_value = 6;
+    bytes bytes_value = 7;
+  }
+}
+
+// READ_GROUP already provides the group ID in its enclosing response.
+message PropertyValue {
+  optional uint32 property_id = 1;
+  oneof value {
+    sint32 int_value = 2;
+    bool bool_value = 3;
+    uint32 enum_value = 4;
+    string text_value = 5;
+    bytes bytes_value = 6;
+  }
+}
+
+enum Scope {
+  SCOPE_DEVICE = 0;
+  SCOPE_PRESET = 1;
+  SCOPE_RUNTIME = 2;
+  SCOPE_METER = 3;
+}
+
+enum PropertyType {
+  PROPERTY_BOOL = 0;
+  PROPERTY_INT = 1;
+  PROPERTY_ENUM = 2;
+  PROPERTY_TEXT = 3;
+  PROPERTY_BYTES = 4;
+}
+
+enum Access {
+  ACCESS_READ = 0;
+  ACCESS_READ_WRITE = 1;
+}
+
+message GroupDescriptor {
+  optional uint32 group_id = 1;
+  optional uint32 kind = 2;
+  optional string path = 3;
+  optional string label_key = 4;
+  optional Scope scope = 5;
+  optional uint32 property_count = 6;
+  optional uint32 parent_group_id = 7; // may omit
+}
+
+message PropertyDescriptor {
+  optional uint32 property_id = 1;
+  optional string key = 2;
+  optional PropertyType type = 3;
+  optional Access access = 4;
+  optional string unit = 5;        // conditional: int only, required for int
+  optional sint32 decimal_exp = 6; // conditional: int only, required for int
+  optional sint32 min = 7;         // conditional: int only, required for int
+  optional sint32 max = 8;         // conditional: int only, required for int
+  optional uint32 step = 9;        // conditional: int only, required for int
+  ParameterValue default_value = 10; // required for read_write, may omit for read
+  optional uint32 max_bytes = 11;    // conditional: text/bytes only, required
+  optional uint32 choice_count = 12; // conditional: enum only, required
+  optional string label_key = 13;
+}
+
+message EnumChoice {
+  optional uint32 code = 1;
+  optional string label_key = 2;
+}
+
+message PresetDescriptor {
+  optional uint32 slot_id = 1;
+  optional uint32 slot_rev = 2;
+  optional string name = 3;
+  optional bool has_data = 4;
+}
+
+// 0x0001
+message HelloRequest {
+  optional bytes hello_nonce = 1; // exactly 8 bytes
+  optional uint32 max_record = 2;
+  optional uint32 requested_features = 3;
+  optional uint32 ble_value_capacity = 4; // BLE required; forbidden on HID/WS
+}
+message HelloResponse {
+  optional bytes hello_nonce = 1; // exactly 8 bytes
+  optional bytes device_id = 2;   // exactly 16 bytes
+  optional bytes boot_id = 3;     // exactly 8 bytes
+  optional bytes model_id = 4;    // exactly 16 bytes
+  optional uint32 max_record = 5;
+  optional uint32 selected_features = 6;
+  optional uint32 max_write_entries = 7;
+  optional uint32 max_write_groups = 8;
+  optional uint32 state_rev = 9;
+  optional uint32 store_rev = 10;
+  optional uint32 ble_value_capacity = 11; // BLE required; forbidden on HID/WS
+}
+
+// 0x0002: request Empty
+message PingResponse {
+  optional uint32 state_rev = 1;
+  optional uint32 store_rev = 2;
+  optional uint32 uptime_ms = 3;
+}
+
+// 0x0003: request Empty
+message GetInfoResponse {
+  optional string vendor = 1;
+  optional string product = 2;
+  optional string firmware = 3;
+  optional string serial = 4;
+  optional uint32 max_sessions = 5;
+  optional uint32 group_count = 6;
+  optional uint32 preset_slot_count = 7;
+  optional uint32 spectrum_count = 8; // 0 if the device has no spectrum capability
+}
+
+// 0x0010
+message ListGroupsRequest {
+  optional uint32 after_group_id = 1;
+  optional uint32 limit = 2;
+}
+message ListGroupsResponse {
+  repeated GroupDescriptor groups = 1;
+  optional uint32 next_after = 2;
+}
+
+// 0x0011
+message DescribeGroupRequest {
+  optional uint32 group_id = 1;
+  optional uint32 after_property_id = 2;
+  optional uint32 limit = 3;
+}
+message DescribeGroupResponse {
+  optional uint32 group_id = 1;
+  repeated PropertyDescriptor properties = 2;
+  optional uint32 next_after = 3;
+}
+
+// 0x0012
+message ListChoicesRequest {
+  optional uint32 group_id = 1;
+  optional uint32 property_id = 2;
+  optional uint32 offset = 3;
+  optional uint32 limit = 4;
+}
+message ListChoicesResponse {
+  repeated EnumChoice choices = 1;
+  optional uint32 next_offset = 2;
+}
+
+// 0x0020
+message ReadGroupRequest {
+  optional uint32 group_id = 1;
+  optional uint32 after_property_id = 2;
+  optional uint32 limit = 3;
+  optional uint32 expected_group_rev = 4; // may omit on first page only
+}
+message ReadGroupResponse {
+  optional uint32 group_id = 1;
+  optional uint32 group_rev = 2;
+  repeated PropertyValue values = 3;
+  optional uint32 next_after = 4;
+  optional uint32 state_rev = 5;
+}
+
+// 0x0021
+message WriteRequest {
+  repeated GroupRevision guards = 1;
+  repeated ParameterEntry entries = 2;
+  optional bool validate_only = 3; // may omit, defaults to false
+}
+message MutationResponse {
+  optional uint32 state_rev = 1;
+  repeated GroupRevision groups = 2;
+  repeated ParameterEntry actual_values = 3;
+  optional bool applied = 4;
+}
+
+// 0x0022: response MutationResponse
+message ResetPropertiesRequest {
+  repeated GroupRevision guards = 1;
+  repeated ParameterAddress targets = 2;
+  optional bool validate_only = 3; // may omit, defaults to false
+}
+
+// 0x0030
+message SubscribeStateRequest {
+  optional bool enabled = 1;
+  repeated uint32 group_ids = 2 [packed = true];
+  optional uint32 min_interval_ms = 3;
+}
+message SubscribeStateResponse {
+  optional uint32 state_rev = 1;
+  optional uint32 store_rev = 2;
+  optional uint32 actual_interval_ms = 3;
+}
+
+// 0x0040
+message ListPresetsRequest {
+  optional uint32 after_slot_id = 1;
+  optional uint32 limit = 2;
+  optional uint32 expected_store_rev = 3; // may omit on first page only
+}
+message ListPresetsResponse {
+  optional uint32 store_rev = 1;
+  repeated PresetDescriptor slots = 2;
+  optional uint32 next_after = 3;
+}
+
+// 0x0041
+message PresetSaveRequest {
+  optional uint32 slot_id = 1;
+  optional uint32 expected_slot_rev = 2;
+  optional uint32 expected_state_rev = 3;
+  optional string name = 4;
+}
+message PresetSaveResponse {
+  optional uint32 slot_id = 1;
+  optional uint32 slot_rev = 2;
+  optional uint32 store_rev = 3;
+  optional uint32 saved_state_rev = 4;
+}
+
+// 0x0042
+message PresetLoadRequest {
+  optional uint32 slot_id = 1;
+  optional uint32 expected_slot_rev = 2;
+  optional uint32 expected_state_rev = 3;
+}
+message PresetLoadResponse {
+  optional uint32 state_rev = 1;
+  optional uint32 slot_id = 2;
+  optional uint32 slot_rev = 3;
+}
+
+// 0x0043
+message PresetRenameRequest {
+  optional uint32 slot_id = 1;
+  optional uint32 expected_slot_rev = 2;
+  optional string name = 3;
+}
+message PresetRenameResponse {
+  optional uint32 slot_id = 1;
+  optional uint32 slot_rev = 2;
+  optional uint32 store_rev = 3;
+}
+
+// 0x0044
+message SaveSettingsRequest {
+  optional uint32 expected_state_rev = 1;
+  optional uint32 expected_store_rev = 2;
+}
+message SaveSettingsResponse {
+  optional uint32 store_rev = 1;
+  optional uint32 saved_state_rev = 2;
+}
+
+// 0x0050
+message SubscribeMetersRequest {
+  optional bool enabled = 1;
+  repeated ParameterAddress addresses = 2;
+  optional uint32 interval_ms = 3;
+}
+message SubscribeMetersResponse {
+  optional uint32 actual_interval_ms = 1;
+}
+
+// Spectrum metadata is fixed within model_id. The device performs ALL signal
+// analysis; the host only decodes fixed-point values, assembles frames and draws.
+// No FFT/window/band aggregation/averaging/normalization configuration is exposed.
+message SpectrumDescriptor {
+  optional uint32 spectrum_id = 1;
+  optional string path = 2;
+  optional string label_key = 3;
+  optional uint32 point_count = 4; // 1..4096, fixed by the device
+  optional string unit = 5;       // "dBFS" in this profile
+  optional sint32 decimal_exp = 6;
+  optional sint32 min = 7;
+  optional sint32 max = 8;
+  optional uint32 min_interval_ms = 9;
+}
+
+// 0x0060
+message ListSpectraRequest {
+  optional uint32 after_spectrum_id = 1;
+  optional uint32 limit = 2;
+}
+message ListSpectraResponse {
+  repeated SpectrumDescriptor spectra = 1;
+  optional uint32 next_after = 2;
+}
+
+// 0x0061: paginate the fixed, strictly increasing frequency table.
+message ReadSpectrumFrequenciesRequest {
+  optional uint32 spectrum_id = 1;
+  optional uint32 offset = 2;
+  optional uint32 limit = 3;
+}
+message ReadSpectrumFrequenciesResponse {
+  optional uint32 spectrum_id = 1;
+  optional uint32 offset = 2;
+  repeated uint32 frequencies_millihz = 3 [packed = true];
+  optional uint32 next_offset = 4;
+}
+
+// 0x0062: one active spectrum per session; replacement is atomic.
+message SubscribeSpectrumRequest {
+  optional uint32 spectrum_id = 1;
+  optional bool enabled = 2;
+  optional uint32 interval_ms = 3; // 20..5000 when enabled; 0 when disabled
+}
+message SubscribeSpectrumResponse {
+  optional uint32 spectrum_id = 1;
+  optional bool enabled = 2;
+  optional uint32 actual_interval_ms = 3; // 0 when disabled
+  optional uint32 subscription_id = 4;    // enabling request's header id; 0 when disabled
+  optional uint32 chunk_points = 5;      // 1..128 when enabled; 0 when disabled
+}
+
+// UI asset, feature bit 3. One immutable gzip-compressed UTF-8 JSON per session.
+// 0x0070: request Empty. ui_id is SHA-256 of the exact compressed bytes.
+message GetUiInfoResponse {
+  optional uint32 ui_schema_version = 1;
+  optional bytes model_id = 2; // exactly 16; must equal HELLO.model_id
+  optional bytes ui_id = 3;    // exactly 32; a content ID, not authentication
+  optional uint32 compression = 4; // 1 = gzip
+  optional uint32 compressed_size = 5;   // 1..65536
+  optional uint32 uncompressed_size = 6; // 1..524288 UTF-8 bytes
+  optional uint32 max_chunk_bytes = 7;   // 1..min(1024, max_record-72)
+}
+
+// 0x0071: offset/length address the COMPRESSED file; no arbitrary file paths.
+message ReadUiChunkRequest {
+  optional bytes ui_id = 1; // exactly 32
+  optional uint32 offset = 2;
+  optional uint32 length = 3;
+}
+message ReadUiChunkResponse {
+  optional bytes ui_id = 1;
+  optional uint32 offset = 2;
+  optional bytes data = 3; // 1..1024; explicit exception to parameter bytes limit
+}
+
+// 0x8001, kind Event
+message StateInvalidated {
+  optional uint32 state_rev = 1;
+  repeated GroupRevision groups = 2;
+  optional bool all_subscribed_groups = 3;
+  optional uint32 store_rev = 4;
+}
+
+// 0x8002, kind Sample
+message MeterSample {
+  optional uint32 uptime_ms = 1;
+  repeated ParameterEntry values = 2;
+}
+
+// 0x8003, kind Sample. Each Record is one contiguous block of a complete frame.
+// Header Sample id is session-wide across meter AND spectrum Records.
+message SpectrumSample {
+  optional uint32 spectrum_id = 1;
+  optional uint32 subscription_id = 2;
+  optional uint32 frame_id = 3;
+  optional uint32 captured_at_ms = 4;
+  optional uint32 first_bin = 5;
+  repeated sint32 levels = 6 [packed = true]; // 1..128 final display values
+}
+
+// Every Response with nonzero header status uses this instead of method response.
+// All singular fields may omit. Empty ErrorDetail serializes to zero bytes.
+message ErrorDetail {
+  optional string field_path = 1;
+  repeated GroupRevision groups = 2;
+  optional uint32 retry_after_ms = 3;
+  optional uint32 detail_code = 4;
+  optional uint32 required_record_bytes = 5;
+  optional bytes hello_nonce = 6; // HELLO errors only; exactly 8 bytes if present
+}

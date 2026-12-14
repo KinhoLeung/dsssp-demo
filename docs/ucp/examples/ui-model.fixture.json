@@ -1,0 +1,312 @@
+{
+  "model_id": "ffeeddccbbaa99887766554433221100",
+  "features": 15,
+  "groups": [
+    {
+      "group_id": 1,
+      "kind": 1,
+      "scope": "device",
+      "properties": [
+        {
+          "property_id": 1,
+          "type": "text",
+          "access": "read_write",
+          "max_bytes": 48,
+          "default_value": "Demo"
+        },
+        {
+          "property_id": 3,
+          "type": "bool",
+          "access": "read_write",
+          "default_value": false
+        }
+      ]
+    },
+    {
+      "group_id": 40,
+      "kind": 5,
+      "scope": "preset",
+      "properties": [
+        {
+          "property_id": 1,
+          "type": "bool",
+          "access": "read_write",
+          "default_value": false
+        }
+      ]
+    },
+    {
+      "group_id": 41,
+      "kind": 6,
+      "scope": "preset",
+      "parent_group_id": 40,
+      "properties": [
+        {
+          "property_id": 1,
+          "type": "enum",
+          "access": "read_write",
+          "choices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "default_value": 0
+        },
+        {
+          "property_id": 2,
+          "type": "int",
+          "access": "read_write",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "decimal_exp": 0,
+          "default_value": 1000
+        },
+        {
+          "property_id": 3,
+          "type": "int",
+          "access": "read_write",
+          "min": -1200,
+          "max": 1200,
+          "step": 10,
+          "unit": "dB",
+          "decimal_exp": -2,
+          "default_value": 0
+        },
+        {
+          "property_id": 4,
+          "type": "int",
+          "access": "read_write",
+          "min": 100,
+          "max": 10000,
+          "step": 1,
+          "unit": "1",
+          "decimal_exp": -3,
+          "default_value": 707
+        },
+        {
+          "property_id": 5,
+          "type": "bool",
+          "access": "read_write",
+          "default_value": true
+        }
+      ]
+    },
+    {
+      "group_id": 42,
+      "kind": 6,
+      "scope": "preset",
+      "parent_group_id": 40,
+      "properties": [
+        {
+          "property_id": 1,
+          "type": "enum",
+          "access": "read_write",
+          "choices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "default_value": 0
+        },
+        {
+          "property_id": 2,
+          "type": "int",
+          "access": "read_write",
+          "min": 20,
+          "max": 20000,
+          "step": 1,
+          "unit": "Hz",
+          "decimal_exp": 0,
+          "default_value": 1000
+        },
+        {
+          "property_id": 3,
+          "type": "int",
+          "access": "read_write",
+          "min": -1200,
+          "max": 1200,
+          "step": 10,
+          "unit": "dB",
+          "decimal_exp": -2,
+          "default_value": 0
+        },
+        {
+          "property_id": 4,
+          "type": "int",
+          "access": "read_write",
+          "min": 100,
+          "max": 10000,
+          "step": 1,
+          "unit": "1",
+          "decimal_exp": -3,
+          "default_value": 707
+        },
+        {
+          "property_id": 5,
+          "type": "bool",
+          "access": "read_write",
+          "default_value": true
+        }
+      ]
+    },
+    {
+      "group_id": 100,
+      "kind": 11,
+      "scope": "preset",
+      "properties": [
+        {
+          "property_id": 1,
+          "type": "int",
+          "access": "read_write",
+          "min": -9000,
+          "max": 1200,
+          "step": 10,
+          "unit": "dB",
+          "decimal_exp": -2,
+          "default_value": 0
+        },
+        {
+          "property_id": 2,
+          "type": "int",
+          "access": "read_write",
+          "min": 0,
+          "max": 100000,
+          "step": 10,
+          "unit": "ms",
+          "decimal_exp": -3,
+          "default_value": 0
+        },
+        {
+          "property_id": 3,
+          "type": "bool",
+          "access": "read_write",
+          "default_value": false
+        },
+        {
+          "property_id": 4,
+          "type": "bool",
+          "access": "read_write",
+          "default_value": false
+        }
+      ]
+    },
+    {
+      "group_id": 101,
+      "kind": 11,
+      "scope": "preset",
+      "properties": [
+        {
+          "property_id": 1,
+          "type": "int",
+          "access": "read_write",
+          "min": -9000,
+          "max": 1200,
+          "step": 10,
+          "unit": "dB",
+          "decimal_exp": -2,
+          "default_value": 0
+        },
+        {
+          "property_id": 2,
+          "type": "int",
+          "access": "read_write",
+          "min": 0,
+          "max": 100000,
+          "step": 10,
+          "unit": "ms",
+          "decimal_exp": -3,
+          "default_value": 0
+        },
+        {
+          "property_id": 3,
+          "type": "bool",
+          "access": "read_write",
+          "default_value": false
+        },
+        {
+          "property_id": 4,
+          "type": "bool",
+          "access": "read_write",
+          "default_value": false
+        }
+      ]
+    },
+    {
+      "group_id": 300,
+      "kind": 13,
+      "scope": "runtime",
+      "properties": [
+        {
+          "property_id": 1,
+          "type": "enum",
+          "access": "read_write",
+          "choices": [
+            0,
+            1
+          ],
+          "default_value": 0
+        },
+        {
+          "property_id": 4,
+          "type": "int",
+          "access": "read_write",
+          "min": -9000,
+          "max": 0,
+          "step": 10,
+          "unit": "dBFS",
+          "decimal_exp": -2,
+          "default_value": -3000
+        }
+      ]
+    },
+    {
+      "group_id": 301,
+      "kind": 15,
+      "scope": "runtime",
+      "properties": [
+        {
+          "property_id": 1,
+          "type": "int",
+          "access": "read",
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "unit": "slot",
+          "decimal_exp": 0
+        }
+      ]
+    },
+    {
+      "group_id": 500,
+      "kind": 16,
+      "scope": "meter",
+      "properties": [
+        {
+          "property_id": 1,
+          "type": "int",
+          "access": "read",
+          "min": -12000,
+          "max": 0,
+          "step": 1,
+          "unit": "dBFS",
+          "decimal_exp": -2
+        }
+      ]
+    }
+  ],
+  "spectra": [
+    {
+      "spectrum_id": 1
+    }
+  ]
+}

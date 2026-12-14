@@ -1,0 +1,6 @@
+{
+  "name": "ucp-ui-validation-tools",
+  "private": true,
+  "description": "Build-time JSON Schema validation for the UCP UI reference",
+  "dependencies": { "ajv": "6.12.6" }
+}

@@ -1,0 +1,702 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:ucp:ui:1",
+  "title": "UCP Device UI 1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ui_schema_version": {
+      "const": 1
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/page"
+      },
+      "minItems": 1,
+      "maxItems": 32
+    }
+  },
+  "required": [
+    "ui_schema_version",
+    "model_id",
+    "pages"
+  ],
+  "definitions": {
+    "address": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "group_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "property_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        }
+      },
+      "required": [
+        "group_id",
+        "property_id"
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "$ref": "#/definitions/address"
+        },
+        "op": {
+          "enum": [
+            "eq",
+            "ne"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer",
+              "minimum": -2147483648,
+              "maximum": 4294967295
+            },
+            {
+              "type": "string",
+              "maxLength": 128
+            }
+          ]
+        }
+      },
+      "required": [
+        "binding",
+        "op",
+        "value"
+      ]
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "section"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/node"
+          },
+          "minItems": 1,
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "children"
+      ]
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "grid"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/node"
+          },
+          "minItems": 1,
+          "maxItems": 128
+        },
+        "max_columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "min_item_width": {
+          "type": "integer",
+          "minimum": 160,
+          "maximum": 640
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "children"
+      ]
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "text"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "text"
+      ]
+    },
+    "slider": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "slider"
+        },
+        "binding": {
+          "$ref": "#/definitions/address"
+        },
+        "scale": {
+          "enum": [
+            "linear",
+            "log"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "binding"
+      ]
+    },
+    "number": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "number"
+        },
+        "binding": {
+          "$ref": "#/definitions/address"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "binding"
+      ]
+    },
+    "switch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "switch"
+        },
+        "binding": {
+          "$ref": "#/definitions/address"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "binding"
+      ]
+    },
+    "select": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "select"
+        },
+        "binding": {
+          "$ref": "#/definitions/address"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "binding"
+      ]
+    },
+    "text_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "text_input"
+        },
+        "binding": {
+          "$ref": "#/definitions/address"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "binding"
+      ]
+    },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "value"
+        },
+        "binding": {
+          "$ref": "#/definitions/address"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "binding"
+      ]
+    },
+    "meter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "meter"
+        },
+        "binding": {
+          "$ref": "#/definitions/address"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "binding"
+      ]
+    },
+    "eq": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "eq"
+        },
+        "bank_group_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "band_group_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "bank_group_id",
+        "band_group_ids"
+      ]
+    },
+    "spectrum": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "spectrum"
+        },
+        "spectrum_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "interval_ms": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "spectrum_id"
+      ]
+    },
+    "presets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "presets"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ]
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "reset_properties"
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/address"
+              },
+              "minItems": 1,
+              "maxItems": 32,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "op",
+            "targets"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "save_settings"
+            }
+          },
+          "required": [
+            "op"
+          ]
+        }
+      ]
+    },
+    "action_button": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "enabled_when": {
+          "$ref": "#/definitions/condition"
+        },
+        "type": {
+          "const": "action_button"
+        },
+        "action": {
+          "$ref": "#/definitions/action"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "label",
+        "action"
+      ]
+    },
+    "node": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/section"
+        },
+        {
+          "$ref": "#/definitions/grid"
+        },
+        {
+          "$ref": "#/definitions/text"
+        },
+        {
+          "$ref": "#/definitions/slider"
+        },
+        {
+          "$ref": "#/definitions/number"
+        },
+        {
+          "$ref": "#/definitions/switch"
+        },
+        {
+          "$ref": "#/definitions/select"
+        },
+        {
+          "$ref": "#/definitions/text_input"
+        },
+        {
+          "$ref": "#/definitions/value"
+        },
+        {
+          "$ref": "#/definitions/meter"
+        },
+        {
+          "$ref": "#/definitions/eq"
+        },
+        {
+          "$ref": "#/definitions/spectrum"
+        },
+        {
+          "$ref": "#/definitions/presets"
+        },
+        {
+          "$ref": "#/definitions/action_button"
+        }
+      ]
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/node"
+          },
+          "minItems": 1,
+          "maxItems": 128
+        },
+        "visible_when": {
+          "$ref": "#/definitions/condition"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "children"
+      ]
+    }
+  }
+}
